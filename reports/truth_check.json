@@ -72,9 +72,9 @@
  {
   "claim": "KV cache tez (ya barabar)",
   "stated": ">= 0.9x (chhote model par kam fayda)",
-  "measured": "20.0x",
+  "measured": "17.1x",
   "ok": true,
-  "detail": "plain 11ms, cache 1ms \u2014 bade model/lambi sequence par fayda zyada"
+  "detail": "plain 10ms, cache 1ms \u2014 bade model/lambi sequence par fayda zyada"
  },
  {
   "claim": "tests pass karte hain",

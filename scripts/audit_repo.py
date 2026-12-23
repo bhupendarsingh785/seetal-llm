@@ -236,7 +236,14 @@ def security():
                     # JS eval karna hai. Yeh security finding NAHI hai.
                     relposix = rel(f).replace(os.sep, '/')
                     if relposix.startswith('scripts/audit_') or \
-                       relposix == 'scripts/truth_check.py':
+                       relposix in ('scripts/truth_check.py',):
+                        continue
+                    # SCANNER scripts — inka kaam hi `git` chalana hai
+                    # (leak_check: tracked files, history_scan: history).
+                    # SUBPROCESS unke liye ZAROORI hai — par sirf wahi
+                    # kind allowed, baaki findings (EVAL, SECRET) nahi.
+                    if kind == 'SUBPROCESS' and relposix in (
+                            'scripts/leak_check.py', 'scripts/history_scan.py'):
                         continue
                     # test cleanup (tempfile) — risk nahi
                     if kind == 'DELETE' and rel(f).replace(os.sep, '/').startswith('tests'):

@@ -1,10 +1,16 @@
 {
  "root": "/tmp/sllm",
  "inventory": {
-  "files": 50,
-  "total_bytes": 1939953,
-  "total_lines": 26287,
+  "files": 57,
+  "total_bytes": 1963962,
+  "total_lines": 27044,
   "list": [
+   {
+    "file": "DATA-RULE.md",
+    "bytes": 2873,
+    "lines": 98,
+    "sha256": "d6a10b504c139325"
+   },
    {
     "file": "README.md",
     "bytes": 3950,
@@ -60,6 +66,18 @@
     "sha256": "3dfb58bdb7b540cd"
    },
    {
+    "file": "docs/BROWSER-TEST.md",
+    "bytes": 2705,
+    "lines": 89,
+    "sha256": "eab9d4e41f44df80"
+   },
+   {
+    "file": "docs/CHROMIUM-CONNECTION.md",
+    "bytes": 3136,
+    "lines": 124,
+    "sha256": "e783fc5708c2c9f8"
+   },
+   {
     "file": "docs/COMPUTE_REALITY.md",
     "bytes": 2522,
     "lines": 53,
@@ -85,9 +103,9 @@
    },
    {
     "file": "docs/MASTER_SPECIFICATION.md",
-    "bytes": 7120,
-    "lines": 257,
-    "sha256": "aaf5360ccb51ee47"
+    "bytes": 8000,
+    "lines": 278,
+    "sha256": "c94e69e751686f2d"
    },
    {
     "file": "docs/RESEARCH_REFERENCES.md",
@@ -138,16 +156,28 @@
     "sha256": "5ebd4b55ac5cbcd3"
    },
    {
+    "file": "reports/history_scan.json",
+    "bytes": 519,
+    "lines": 29,
+    "sha256": "892936d5363cbaf9"
+   },
+   {
+    "file": "reports/leak_check.json",
+    "bytes": 33,
+    "lines": 4,
+    "sha256": "832e6a789cc5befd"
+   },
+   {
     "file": "reports/repo_audit.json",
-    "bytes": 10684,
-    "lines": 553,
-    "sha256": "7d2001b7e1023fee"
+    "bytes": 11873,
+    "lines": 607,
+    "sha256": "583ea850e595030e"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1533,
+    "bytes": 1534,
     "lines": 86,
-    "sha256": "13d39eb9f2a29b95"
+    "sha256": "7eb7a7ebba07ce56"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -175,15 +205,27 @@
    },
    {
     "file": "scripts/audit_repo.py",
-    "bytes": 15781,
-    "lines": 362,
-    "sha256": "1da9fcea9bf37d19"
+    "bytes": 16252,
+    "lines": 369,
+    "sha256": "8e8ab1eb450a80d1"
    },
    {
     "file": "scripts/export_web.py",
     "bytes": 4731,
     "lines": 139,
     "sha256": "77a51b1ba2e9e149"
+   },
+   {
+    "file": "scripts/history_scan.py",
+    "bytes": 5189,
+    "lines": 149,
+    "sha256": "730727960d6aa554"
+   },
+   {
+    "file": "scripts/leak_check.py",
+    "bytes": 7013,
+    "lines": 182,
+    "sha256": "b3008ea0f9710d80"
    },
    {
     "file": "scripts/truth_check.py",
@@ -333,6 +375,8 @@
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
     "scripts/export_web.py",
+    "scripts/history_scan.py",
+    "scripts/leak_check.py",
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
@@ -346,6 +390,8 @@
    "os": [
     "scripts/audit_repo.py",
     "scripts/export_web.py",
+    "scripts/history_scan.py",
+    "scripts/leak_check.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "seetal_llm/tokenizer.py",
@@ -361,10 +407,14 @@
    ],
    "re": [
     "scripts/audit_repo.py",
+    "scripts/history_scan.py",
+    "scripts/leak_check.py",
     "scripts/truth_check.py",
     "seetal_llm/tokenizer.py"
    ],
    "subprocess": [
+    "scripts/history_scan.py",
+    "scripts/leak_check.py",
     "scripts/truth_check.py",
     "tests/test_cli.py"
    ],
@@ -372,6 +422,8 @@
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
     "scripts/export_web.py",
+    "scripts/history_scan.py",
+    "scripts/leak_check.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "tests/test_cli.py",
@@ -445,9 +497,9 @@
   }
  },
  "symbols": {
-  "functions": 66,
+  "functions": 73,
   "classes": 30,
-  "functions_without_doc": 35,
+  "functions_without_doc": 40,
   "longest": [
    {
     "file": "scripts/export_web.py",
@@ -460,7 +512,7 @@
    {
     "file": "scripts/audit_repo.py",
     "name": "main",
-    "line": 279,
+    "line": 286,
     "args": 0,
     "doc": false,
     "lines": 79
@@ -495,11 +547,13 @@
  "duplicates": [
   {
    "name": "main",
-   "count": 4,
+   "count": 6,
    "places": [
     "scripts/audit_corpus.py:12",
-    "scripts/audit_repo.py:279",
+    "scripts/audit_repo.py:286",
     "scripts/export_web.py:124",
+    "scripts/history_scan.py:99",
+    "scripts/leak_check.py:144",
     "seetal_llm/cli.py:115"
    ]
   },
