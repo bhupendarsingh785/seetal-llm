@@ -14,6 +14,7 @@ import numpy as np
 
 from .tokenizer import train_tokenizer, ScratchBPE, HFTokenizer
 from .model import Transformer
+from .modern import ModernTransformer
 from .train import train
 from .generate import generate
 
@@ -37,6 +38,16 @@ def _load_tok(path):
         return ScratchBPE.load(path + '.json')
 
 
+def _load_model(path):
+    """Modern ya purana — jo saved hai wahi load karo."""
+    d = np.load(path)
+    meta = d['_meta']
+    # modern me 6 meta, purane me 5
+    if len(meta) >= 6:
+        return ModernTransformer.load(path)
+    return Transformer.load(path)
+
+
 def cmd_train(a):
     text = open(a.data, encoding='utf-8').read()
     print(f'data: {len(text)} chars')
@@ -44,8 +55,14 @@ def cmd_train(a):
     ids = np.array(tok.encode(text))
     print(f'tokens: {len(ids)} | vocab: {int(ids.max()) + 1}')
 
-    m = Transformer(int(ids.max()) + 1, d_model=a.d_model, n_heads=a.heads,
-                    n_layers=a.layers, max_len=a.block, seed=a.seed)
+    # MODERN architecture — RMSNorm + RoPE + SwiGLU + GQA
+    if a.arch == 'modern':
+        m = ModernTransformer(int(ids.max()) + 1, d_model=a.d_model, n_heads=a.heads,
+                              n_kv_heads=max(1, a.heads // 4), n_layers=a.layers,
+                              max_len=a.block, seed=a.seed)
+    else:
+        m = Transformer(int(ids.max()) + 1, d_model=a.d_model, n_heads=a.heads,
+                        n_layers=a.layers, max_len=a.block, seed=a.seed)
     print(f'params: {m.n_params():,}')
 
     t0 = time.time()
@@ -67,7 +84,7 @@ def cmd_gen(a):
     if not os.path.exists(mp):
         print('model nahi mila — pehle train karo')
         return 1
-    m = Transformer.load(mp)
+    m = _load_model(mp)
     tok = _load_tok(os.path.join(CKPT, 'tokenizer'))
     print(generate(m, tok, a.prompt, max_new=a.tokens, temperature=a.temp,
                    top_k=a.top_k, seed=a.seed))
@@ -79,7 +96,7 @@ def cmd_info(a):
     if not os.path.exists(mp):
         print('koi checkpoint nahi')
         return 1
-    m = Transformer.load(mp)
+    m = _load_model(mp)
     print(f'params:   {m.n_params():,}')
     print(f'd_model:  {m.d_model}')
     print(f'heads:    {m.n_heads}')
@@ -104,6 +121,8 @@ def main(argv=None):
     t.add_argument('--layers', type=int, default=3)
     t.add_argument('--vocab', type=int, default=400)
     t.add_argument('--seed', type=int, default=7)
+    t.add_argument('--arch', choices=['modern', 'basic'], default='modern',
+                   help='modern = RMSNorm+RoPE+SwiGLU+GQA (default)')
     t.set_defaults(fn=cmd_train)
 
     g = sub.add_parser('gen', help='text generate karo')

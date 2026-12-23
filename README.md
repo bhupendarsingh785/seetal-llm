@@ -2,6 +2,8 @@
 
 **Independent Foundation Model — scratch se, numpy me.**
 
+**v0.2.0** — modern architecture (RMSNorm + RoPE + SwiGLU + GQA)
+
 ## Kyun
 
 Spec §0: *"Core workflows must not require GPT, Claude, Gemini, DeepSeek,
@@ -40,43 +42,63 @@ python3 -m seetal_llm.cli info
 python3 -m unittest tests.test_llm -v
 ```
 
-## Naapa — asli result
+## Naapa — asli result (v0.2)
+
+**Corpus:** 551,000 chars (424x bada v0.1 se) — 71,831 Devanagari chars
 
 ```
-data: 1294 chars · tokens 878 · vocab 400
-params: 204,608
-step   0  loss 6.2054
-step 100  loss 3.1970
-step 300  loss 1.8968
-step 599  loss 0.7984
-time: 25.7s (1 CPU core, 1 GB RAM)
+tokens: 248,417 · vocab: 2000
+params: 778,080
+step    0  loss 7.6243
+step  200  loss 5.5539
+step  400  loss 5.1113
+step  600  loss 4.1413
+step 1199  loss 4.8226  (avg 4.3186)
+time: 76s (1 CPU core, 1 GB RAM)
 
-loss 6.205 -> 0.833
+loss 7.624 -> 4.286
 ```
 
 **Generate:**
 ```
-[सच]    सच बोलो।
-        भार मत बोलो। झूठ मत बोलो।
-
-[भारत]  भारत मेश है।
-        भा विषाषाए विश्मोई देश का मेश
+[सीखना]  सीखनाहिए। ताहिए। किस्धारे सुँन
+[भारत]   भारतिस्हिया के लिसी और प्यक्या हो।
 ```
 
-Chhota model hai — 200K params. Par **asli seekh raha hai**.
+### v0.1 vs v0.2
 
-## Architecture
+| | v0.1 | v0.2 |
+|---|---|---|
+| architecture | LayerNorm+GELU (2017) | **RMSNorm+RoPE+SwiGLU+GQA** |
+| corpus | 1,294 chars | **551,000 chars** |
+| params | 204,608 | **778,080** |
+| vocab | 400 | **2000** |
+| loss | 6.21 → 0.83 (chhote data par) | 7.62 → **4.29** (asli data par) |
+
+**v0.1 ka loss chhota dikhta tha kyunki data 1.3 KB tha — model rat gaya
+tha, seekha nahi.** v0.2 ka 4.29 asli hai, 551 KB par.
+
+## Architecture — v0.2 MODERN (LLaMA-style)
+
+v0.1 me 2017 ka basic transformer tha. v0.2 me **aaj ke LLM ke chaar
+components** — jo LLaMA 2/3, Mistral, Qwen, Gemma use karte hain:
+
+| # | kya | kyun | paper |
+|---|---|---|---|
+| 1 | **RMSNorm** | LayerNorm se tez, mean-centering nahi | Zhang & Sennrich 2019 |
+| 2 | **RoPE** | rotation se relative position — free | Su et al. 2021 |
+| 3 | **SwiGLU** | GELU se behtar perplexity | Shazeer 2020 |
+| 4 | **GQA** | KV heads kam — memory + speed | Ainslie et al. 2023 |
 
 ```
-token embedding + position embedding
-  -> [LayerNorm -> CausalAttention -> +residual] x N
-  -> [LayerNorm -> FFN(GELU) -> +residual] x N
-  -> LayerNorm -> Linear -> logits
+token embedding
+  -> [RMSNorm -> RoPE Attention (GQA) -> +residual] x N
+  -> [RMSNorm -> SwiGLU -> +residual] x N
+  -> RMSNorm -> Linear -> logits
 ```
 
-**Untied** output projection — `wout` alag parameter hai.
-(Gradient check ne pakda: pehle tied likha tha par copy banaya tha —
-gradient galat aa raha tha.)
+**Untied** output projection. (v0.1 me gradient check ne bug pakda tha:
+`wout = tok_emb.copy()` par backward me tying likha tha — gradient galat.)
 
 ## Gradient check — sabse zaroori test
 
@@ -108,14 +130,15 @@ pos_emb    num=-0.056652 ana=-0.056652 OK
 
 | cheez | halat |
 |---|---|
-| **Scale** | 200K params — GPT-4 ~1.8T. Bahut door |
-| **Data** | 1.3 KB corpus. Asli model ko TB chahiye |
-| **GPU** | nahi — 1 CPU core par train |
-| **Hindi corpus** | chhota hai — badhana padega |
-| **Tokenizer vocab** | 400 — asli model 32K-100K |
-| **RoPE / GQA / MoE** | nahi — basic architecture |
+| **Scale** | 778K params — GPT-4 ~1.8T. Bahut door |
+| **Data** | 551 KB. Asli model ko **TB** chahiye |
+| **GPU** | nahi — 1 CPU core, 1 GB RAM |
+| **Hindi corpus** | 72K Devanagari chars — kam hai |
+| **Tokenizer vocab** | 2000 — asli model 32K-128K |
+| **MoE** | nahi — sirf dense |
 | **Instruction tuning** | nahi — sirf pretraining |
-| **Evaluation** | nahi — loss ke alawa |
+| **Evaluation** | nahi — loss ke alawa (perplexity bhi nahi) |
+| **Checkpoint resume** | nahi — har baar shuru se |
 
 ## Rasta aage
 
