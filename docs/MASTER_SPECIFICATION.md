@@ -94,11 +94,15 @@ loss 7.62 -> 4.29 (1200 steps, 76s, 1 CPU core)
 | CPU cores | **1** |
 | RAM | **1.99 GB** (1.4 GB free) |
 | GPU | **nahi** |
-| `torch` | **installed par toota** — `libtorch_cpu.so` (448 MB) map nahi hota |
-| Practical model size | **~5-10M params** (RAM-bound) |
+| `torch` | **is sandbox me toota** — `libtorch_cpu.so` (448 MB) map nahi hota. GitHub Actions/Kaggle par chalega |
+| Practical model size **yahan** | ~5-10M params (RAM-bound) — **sthayi seema nahi**, hardware badle to badhega |
 
-**Isliye:** 70B ka daava **nahi** karungi. Jo ho sakta hai woh karungi,
-aur naap kar bataungi.
+**Isliye:** 70B ka daava **nahi** karungi — **aaj, is hardware par**.
+Par "kabhi nahi" bhi nahi kahungi. Hardware badlega, model badhega.
+
+**Farak:**
+- ❌ "CPU-only hai, isliye chhota model hi banega" — **sthayi seema**
+- ✅ "aaj CPU par 5-10M, GPU milne par 100M+" — **aaj ki seema**
 
 ---
 
@@ -202,12 +206,29 @@ me hain. `modern.py` wala canonical hai.
 - [ ] Image patch tokenizer
 - **Gate:** feature extraction verify
 
-### Phase 8 — DISTRIBUTED (torch chahiye — BLOCKED)
+### Phase 8 — DISTRIBUTED
 
-**Halat:** `torch` is sandbox me toota hai. **Yahan nahi ho sakta.**
-GPU + working torch ke bina DDP/FSDP possible nahi.
+**Abhi ki halat:** `torch` **is sandbox me** toota hai
+(`libtorch_cpu.so` 448 MB map nahi hota). Isliye **yahan** DDP/FSDP
+nahi chal sakta.
 
-**Honest:** yeh phase **blocked** hai, planned nahi.
+**PAR YEH PERMANENT LIMIT NAHI HAI.** (paste-1-26 ka niyam:
+*"Distributed training ko bhavishya ke liye anishchitkaal blocked
+feature mat banao"*)
+
+Raaste — sab khule hain:
+
+| raasta | kya chahiye | halat |
+|---|---|---|
+| **GitHub Actions** | runner me torch install | **aaj possible** |
+| **Kaggle / Colab** | free GPU notebook | **aaj possible** |
+| **Local GPU machine** | CUDA GPU | jab mile |
+| **CPU + Gloo** | working torch, 2 process | sandbox me nahi, laptop par haan |
+
+`requirements-scale.txt` me PyTorch **pehle se likha hai** — option
+khula hai, band nahi.
+
+**Sahi shabd:** "is sandbox me abhi nahi" — **"blocked forever" nahi.**
 
 ---
 
