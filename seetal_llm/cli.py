@@ -19,7 +19,13 @@ from .train import train
 from .generate import generate
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CKPT = os.path.join(ROOT, 'checkpoints')
+# CHECKPOINT DIR — env var se override ho sakta hai.
+#
+# BUG THA: tests `checkpoints/model.npz` par likh dete the aur ASLI
+# trained model overwrite ho jaata tha. Naapa: test ke baad checkpoint
+# vocab 254 / d=16 ho gaya tha, jabki asli model vocab 443 / d=64.
+# FIX: SEETAL_LLM_CKPT env var — tests apna temp dir dete hain.
+CKPT = os.environ.get('SEETAL_LLM_CKPT') or os.path.join(ROOT, 'checkpoints')
 
 
 def _save_tok(tok, path):

@@ -1,9 +1,9 @@
 {
  "root": "/tmp/sllm",
  "inventory": {
-  "files": 44,
-  "total_bytes": 901112,
-  "total_lines": 25605,
+  "files": 49,
+  "total_bytes": 1937347,
+  "total_lines": 26187,
   "list": [
    {
     "file": "README.md",
@@ -79,9 +79,9 @@
    },
    {
     "file": "docs/LLM_FUNCTIONS_PROPOSED.md",
-    "bytes": 4301,
-    "lines": 123,
-    "sha256": "0e3c5f6ae4776d60"
+    "bytes": 4605,
+    "lines": 129,
+    "sha256": "2625019e75ef137b"
    },
    {
     "file": "docs/MASTER_SPECIFICATION.md",
@@ -117,7 +117,7 @@
     "file": "pyproject.toml",
     "bytes": 577,
     "lines": 21,
-    "sha256": "f018dd2390d6ca6d"
+    "sha256": "7b71ddf64983986b"
    },
    {
     "file": "reports/corpus_audit.json",
@@ -133,9 +133,15 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 9857,
-    "lines": 516,
-    "sha256": "4867dc9e623058bd"
+    "bytes": 10569,
+    "lines": 547,
+    "sha256": "7a49c51d957238f2"
+   },
+   {
+    "file": "reports/truth_check.json",
+    "bytes": 1533,
+    "lines": 86,
+    "sha256": "1779b6f4f1c4103b"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -163,9 +169,21 @@
    },
    {
     "file": "scripts/audit_repo.py",
-    "bytes": 14886,
-    "lines": 346,
-    "sha256": "bbf972df1a3f7d09"
+    "bytes": 15781,
+    "lines": 362,
+    "sha256": "1da9fcea9bf37d19"
+   },
+   {
+    "file": "scripts/export_web.py",
+    "bytes": 4731,
+    "lines": 139,
+    "sha256": "77a51b1ba2e9e149"
+   },
+   {
+    "file": "scripts/truth_check.py",
+    "bytes": 7997,
+    "lines": 184,
+    "sha256": "8faadea11157e683"
    },
    {
     "file": "seetal_llm/__init__.py",
@@ -181,9 +199,9 @@
    },
    {
     "file": "seetal_llm/cli.py",
-    "bytes": 4736,
-    "lines": 145,
-    "sha256": "334c7db2290c950d"
+    "bytes": 5102,
+    "lines": 151,
+    "sha256": "346539a07a5f6cee"
    },
    {
     "file": "seetal_llm/data.py",
@@ -247,9 +265,9 @@
    },
    {
     "file": "tests/test_cli.py",
-    "bytes": 6417,
-    "lines": 165,
-    "sha256": "3669593eba452194"
+    "bytes": 6711,
+    "lines": 169,
+    "sha256": "1d3c3105876a8b68"
    },
    {
     "file": "tests/test_llm.py",
@@ -268,6 +286,18 @@
     "bytes": 13639,
     "lines": 245,
     "sha256": "70c6a6c3e9ca45bd"
+   },
+   {
+    "file": "web/README.md",
+    "bytes": 3008,
+    "lines": 109,
+    "sha256": "dddfc4dcb49ac014"
+   },
+   {
+    "file": "web/model.json",
+    "bytes": 1016395,
+    "lines": 1,
+    "sha256": "d0c3c382bb817b95"
    }
   ]
  },
@@ -275,7 +305,11 @@
   "stdlib": {
    "argparse": [
     "scripts/audit_corpus.py",
+    "scripts/export_web.py",
     "seetal_llm/cli.py"
+   ],
+   "base64": [
+    "scripts/export_web.py"
    ],
    "collections": [
     "scripts/audit_repo.py",
@@ -292,6 +326,8 @@
    "json": [
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
+    "scripts/export_web.py",
+    "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
     "seetal_llm/tokenizer.py",
@@ -303,6 +339,8 @@
    ],
    "os": [
     "scripts/audit_repo.py",
+    "scripts/export_web.py",
+    "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "seetal_llm/tokenizer.py",
     "tests/test_cli.py",
@@ -317,14 +355,18 @@
    ],
    "re": [
     "scripts/audit_repo.py",
+    "scripts/truth_check.py",
     "seetal_llm/tokenizer.py"
    ],
    "subprocess": [
+    "scripts/truth_check.py",
     "tests/test_cli.py"
    ],
    "sys": [
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
+    "scripts/export_web.py",
+    "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "tests/test_cli.py",
     "tests/test_llm.py",
@@ -336,6 +378,7 @@
     "tests/test_scale_stack.py"
    ],
    "time": [
+    "scripts/truth_check.py",
     "seetal_llm/cli.py"
    ],
    "unittest": [
@@ -348,6 +391,8 @@
   "internal": {
    "seetal_llm": [
     "scripts/audit_corpus.py",
+    "scripts/export_web.py",
+    "scripts/truth_check.py",
     "tests/test_cli.py",
     "tests/test_llm.py",
     "tests/test_optim.py",
@@ -364,6 +409,8 @@
     "scripts/audit_repo.py"
    ],
    "numpy": [
+    "scripts/export_web.py",
+    "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/cli.py",
     "seetal_llm/evaluate.py",
@@ -380,24 +427,34 @@
     "tests/test_scale_stack.py"
    ],
    "tokenizers": [
+    "scripts/export_web.py",
     "seetal_llm/tokenizer.py"
    ]
   },
-  "prohibited": {
+  "prohibited": {},
+  "optional_framework": {
    "torch": [
     "tests/test_scale_stack.py"
    ]
   }
  },
  "symbols": {
-  "functions": 62,
+  "functions": 66,
   "classes": 30,
-  "functions_without_doc": 31,
+  "functions_without_doc": 35,
   "longest": [
+   {
+    "file": "scripts/export_web.py",
+    "name": "export",
+    "line": 34,
+    "args": 3,
+    "doc": false,
+    "lines": 88
+   },
    {
     "file": "scripts/audit_repo.py",
     "name": "main",
-    "line": 263,
+    "line": 279,
     "args": 0,
     "doc": false,
     "lines": 79
@@ -425,14 +482,6 @@
     "args": 9,
     "doc": true,
     "lines": 65
-   },
-   {
-    "file": "seetal_llm/generate.py",
-    "name": "generate",
-    "line": 19,
-    "args": 8,
-    "doc": true,
-    "lines": 52
    }
   ]
  },
@@ -440,11 +489,12 @@
  "duplicates": [
   {
    "name": "main",
-   "count": 3,
+   "count": 4,
    "places": [
     "scripts/audit_corpus.py:12",
-    "scripts/audit_repo.py:263",
-    "seetal_llm/cli.py:109"
+    "scripts/audit_repo.py:279",
+    "scripts/export_web.py:124",
+    "seetal_llm/cli.py:115"
    ]
   },
   {

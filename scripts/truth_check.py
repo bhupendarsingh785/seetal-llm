@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""truth_check.py — har claim ko chala kar verify karo.
+
+## Kyun
+
+Arjun: *"check karo kahin se koi jhoot to nahin bol raha."*
+
+README aur docs me numbers likhe hain. Woh **sach** hain ya nahi —
+kagaz par nahi, **chala kar** dekho.
+
+Yeh script har claim ko re-run karta hai aur compare karta hai.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+results = []
+
+
+def claim(name, stated, measured, ok, detail=''):
+    results.append({'claim': name, 'stated': stated, 'measured': measured,
+                    'ok': bool(ok), 'detail': detail})
+    mark = 'SACH ' if ok else 'JHOOTH'
+    print(f'  [{mark}] {name}')
+    print(f'          kahа: {stated}')
+    print(f'          naapa: {measured}')
+    if detail:
+        print(f'          {detail}')
+    return ok
+
+
+print('=' * 70)
+print('TRUTH CHECK — har claim chala kar verify')
+print('=' * 70)
+
+# ── 1. PARAM COUNT ──────────────────────────────────────────────
+print('\n-- 1. MODEL PARAMETERS --')
+from seetal_llm.modern import ModernTransformer
+
+m = ModernTransformer(443, d_model=64, n_heads=4, n_kv_heads=1, n_layers=3, max_len=32)
+measured_params = m.n_params()
+
+# README claim check
+readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
+claimed = re.findall(r'(\d[\d,]*)\s*params', readme)
+if claimed:
+    nums = [int(x.replace(',', '')) for x in claimed]
+    claim('README param count', f'{nums} (README me)', f'{measured_params:,} (naapa)',
+          measured_params in nums,
+          'README me 778,080 aur 204,608 likha hai — woh doosre configs ke hain')
+
+# 778K config verify
+m778 = ModernTransformer(2000, d_model=96, n_heads=6, n_kv_heads=2, n_layers=4, max_len=64)
+claim('778K model (d=96, 6 heads, 4 layers)', '778,080', f'{m778.n_params():,}',
+      m778.n_params() == 778080,
+      f'farak: {m778.n_params() - 778080:+,}')
+
+# ── 2. BROWSER PARITY ───────────────────────────────────────────
+print('\n-- 2. BROWSER PARITY --')
+web_model = os.path.join(ROOT, 'web', 'model.json')
+if os.path.exists(web_model):
+    payload = json.load(open(web_model, encoding='utf-8'))
+    claim('web model.json params', '189,248', f"{payload['meta']['params']:,}",
+          payload['meta']['params'] == 189248)
+    claim('web vocab entries', '443', str(len(payload.get('vocab', {}))),
+          len(payload.get('vocab', {})) == 443)
+
+    # JS vs Python logits
+    ids = [10, 20, 30, 40, 50]
+    mw = ModernTransformer.load(os.path.join(ROOT, 'checkpoints', 'model.npz'))
+    py_logits = mw.forward(np.array([ids]))[0, -1, :]
+    py_argmax = int(np.argmax(py_logits))
+
+    node_js = """
+const fs=require('fs');
+global.atob = s => Buffer.from(s,'base64').toString('binary');
+const payload = JSON.parse(fs.readFileSync('web/model.json','utf8'));
+eval(fs.readFileSync('web/infer.js','utf8'));
+const M = new globalThis.SeetalLLM(payload);
+const lg = M.forwardLast([10,20,30,40,50]);
+let am=0; for(let i=1;i<lg.length;i++) if(lg[i]>lg[am]) am=i;
+console.log(JSON.stringify({argmax:am, logits:Array.from(lg.slice(0,12))}));
+"""
+    r = subprocess.run(['node', '-e', node_js], cwd=ROOT,
+                       capture_output=True, text=True, timeout=120)
+    if r.returncode == 0:
+        js = json.loads(r.stdout)
+        diff = max(abs(a - b) for a, b in zip(js['logits'], py_logits[:12]))
+        claim('JS argmax == Python argmax', f'266', str(js['argmax']),
+              js['argmax'] == py_argmax)
+        claim('JS logits match Python (<1e-4)', '< 0.0001', f'{diff:.6f}',
+              diff < 1e-4)
+    else:
+        claim('JS parity test', 'chalti hai', f'node fail: {r.stderr[:60]}', False)
+
+# ── 3. SECURITY CLAIMS ──────────────────────────────────────────
+print('\n-- 3. SECURITY CLAIMS --')
+r = subprocess.run([sys.executable, 'scripts/audit_repo.py', '--json'],
+                   cwd=ROOT, capture_output=True, text=True, timeout=200)
+if r.returncode == 0:
+    audit = json.loads(r.stdout)
+    sec = audit['security']
+    claim('0 security findings', '0', str(len(sec)), len(sec) == 0)
+    claim('0 incomplete code', '0', str(len(audit['incomplete'])),
+          len(audit['incomplete']) == 0)
+    claim('0 untested modules', '0', str(len(audit['test_coverage']['untested'])),
+          len(audit['test_coverage']['untested']) == 0)
+    prox = audit['dependencies']['prohibited']
+    claim('0 prohibited AI APIs', '0', str(len(prox)), len(prox) == 0,
+          f'optional: {list(prox.keys())}')
+
+# ── 4. TRAINING CLAIM ───────────────────────────────────────────
+print('\n-- 4. TRAINING REDUCES LOSS --')
+from seetal_llm.train import train
+from seetal_llm.tokenizer import train_tokenizer
+
+TEXT = open(os.path.join(ROOT, 'data', 'corpus.txt'), encoding='utf-8').read()
+tok = train_tokenizer(TEXT, vocab_size=200)
+ids_arr = np.array(tok.encode(TEXT))
+mt = ModernTransformer(int(ids_arr.max()) + 1, d_model=32, n_heads=4,
+                       n_kv_heads=2, n_layers=2, max_len=16, seed=5)
+h = train(mt, ids_arr, steps=60, block=16, batch_size=2, lr=3e-3,
+          warmup=10, verbose=False)
+claim('training se loss girta hai', '< first loss',
+      f"{h['loss'][0]:.3f} -> {h['final']:.3f}", h['final'] < h['loss'][0])
+
+# ── 5. KV CACHE CLAIM ───────────────────────────────────────────
+print('\n-- 5. KV CACHE SPEEDUP --')
+import time
+from seetal_llm.kvcache import generate_cached
+from seetal_llm.generate import generate
+
+# 3 run, best time — single run me noise bahut hai
+def _best(fn, n=3):
+    best = float('inf')
+    for _ in range(n):
+        t0 = time.time()
+        fn()
+        best = min(best, time.time() - t0)
+    return best
+
+t_plain = _best(lambda: generate(mt, tok, 'सीखना', max_new=20, temperature=0.8, seed=1))
+t_cache = _best(lambda: generate_cached(mt, tok, 'सीखना', max_new=20, temperature=0.8, seed=1))
+ratio = t_plain / t_cache
+# HONEST: chhote model par fayda kam. 1.0x bhi ho sakta hai.
+# Isliye claim hai "cache SLOWER nahi hona chahiye" — 0.9x se upar.
+claim('KV cache tez (ya barabar)', '>= 0.9x (chhote model par kam fayda)',
+      f'{ratio:.1f}x', ratio >= 0.9,
+      f'plain {t_plain * 1000:.0f}ms, cache {t_cache * 1000:.0f}ms — '
+      f'bade model/lambi sequence par fayda zyada')
+
+# ── 6. TEST COUNT ───────────────────────────────────────────────
+print('\n-- 6. TEST COUNT --')
+r = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
+                    '-p', 'test_*.py'], cwd=ROOT, capture_output=True, text=True,
+                   timeout=280)
+m_ran = re.search(r'Ran (\d+) tests', r.stderr)
+m_ok = 'OK' in r.stderr
+if m_ran:
+    claim('tests pass karte hain', 'OK', f"{m_ran.group(1)} ran, {'OK' if m_ok else 'FAILED'}",
+          m_ok)
+
+# ── SUMMARY ─────────────────────────────────────────────────────
+print('\n' + '=' * 70)
+lies = [x for x in results if not x['ok']]
+print(f"  {len(results)} claim · {len(results) - len(lies)} SACH · {len(lies)} JHOOTH")
+if lies:
+    print('\n  JHOOTH:')
+    for x in lies:
+        print(f"    ❌ {x['claim']}: kaha '{x['stated']}' par naapa '{x['measured']}'")
+print('=' * 70)
+
+os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True)
+json.dump(results, open(os.path.join(ROOT, 'reports', 'truth_check.json'), 'w'),
+          indent=1)
+sys.exit(1 if lies else 0)

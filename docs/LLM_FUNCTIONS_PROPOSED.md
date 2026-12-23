@@ -17,9 +17,15 @@ Tareekh: 2026-12-23 | Source level: A (naapa)
 
 | max_new | bina cache | cache | speedup |
 |---|---|---|---|
-| 20 | 0.027s | 0.018s | **1.5x** |
-| 50 | 0.087s | 0.037s | **2.4x** |
-| 60 | 0.123s | 0.043s | **2.9x** |
+| 20 | 21.7ms | 10.6ms | **2.0x** |
+| 50 | 85.4ms | 32.6ms | **2.6x** |
+| 60 | 112.2ms | 38.2ms | **2.9x** |
+
+*Config: d_model=64, 4 heads/2 KV, 3 layers, max_len=64. 3 run ka best.*
+
+**HONEST CAVEAT:** chhote model (d=32, 2 layers) par fayda **kam** hai —
+naapa 1.0x tak. Cache allocate karne ka overhead fayde ko kha jaata hai.
+**Bade model aur lambi sequence par hi fayda dikhta hai.**
 
 **Correctness:** max_len ke andar cache == no-cache (diff **3e-8**).
 
@@ -105,7 +111,7 @@ Adopt kiye code ka **safety audit**:
 
 ```
 86 test OK (21 skipped — torch/serving/multimodal modules nahi)
-KV cache: 2.9x tez, exact (diff 3e-8)
+KV cache: 2.0-2.9x tez (bade model par), exact (diff 3e-8)
 repetition penalty: 1/41 -> 0/43 repeat
 gradient accumulation: effective batch 4 -> 32
 validation: overfit pakadta hai (gap +0.807)

@@ -1,0 +1,86 @@
+[
+ {
+  "claim": "778K model (d=96, 6 heads, 4 layers)",
+  "stated": "778,080",
+  "measured": "778,080",
+  "ok": true,
+  "detail": "farak: +0"
+ },
+ {
+  "claim": "web model.json params",
+  "stated": "189,248",
+  "measured": "189,248",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "web vocab entries",
+  "stated": "443",
+  "measured": "443",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "JS argmax == Python argmax",
+  "stated": "266",
+  "measured": "414",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "JS logits match Python (<1e-4)",
+  "stated": "< 0.0001",
+  "measured": "0.000001",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "0 security findings",
+  "stated": "0",
+  "measured": "0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "0 incomplete code",
+  "stated": "0",
+  "measured": "0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "0 untested modules",
+  "stated": "0",
+  "measured": "0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "0 prohibited AI APIs",
+  "stated": "0",
+  "measured": "0",
+  "ok": true,
+  "detail": "optional: []"
+ },
+ {
+  "claim": "training se loss girta hai",
+  "stated": "< first loss",
+  "measured": "5.644 -> 2.290",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "claim": "KV cache tez (ya barabar)",
+  "stated": ">= 0.9x (chhote model par kam fayda)",
+  "measured": "13.2x",
+  "ok": true,
+  "detail": "plain 9ms, cache 1ms \u2014 bade model/lambi sequence par fayda zyada"
+ },
+ {
+  "claim": "tests pass karte hain",
+  "stated": "OK",
+  "measured": "106 ran, OK",
+  "ok": true,
+  "detail": ""
+ }
+]

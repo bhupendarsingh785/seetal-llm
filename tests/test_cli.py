@@ -112,10 +112,15 @@ class TestNNPrimitives(unittest.TestCase):
 class TestCLI(unittest.TestCase):
     """CLI — subprocess se asli invocation."""
 
-    def _run(self, args, timeout=200):
+    def _run(self, args, timeout=200, ckpt=None):
+        # SEETAL_LLM_CKPT — tests ASLI checkpoint ko chhuein hi nahi.
+        # (Pehle test ne production model.npz overwrite kar diya tha.)
+        env = dict(os.environ)
+        if ckpt:
+            env['SEETAL_LLM_CKPT'] = ckpt
         return subprocess.run([sys.executable, '-m', 'seetal_llm.cli'] + args,
                               cwd=ROOT, capture_output=True, text=True,
-                              timeout=timeout)
+                              timeout=timeout, env=env)
 
     def test_help(self):
         r = self._run(['--help'])
@@ -129,35 +134,34 @@ class TestCLI(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
 
     def test_train_and_gen_roundtrip(self):
-        """Asli train -> gen -> info."""
+        """Asli train -> gen -> info. TEMP checkpoint — production safe."""
         with tempfile.TemporaryDirectory() as d:
-            # chhota corpus
+            ckpt = os.path.join(d, 'ck')
             data = os.path.join(d, 'c.txt')
             with open(data, 'w', encoding='utf-8') as f:
                 f.write('नमस्ते दोस्त। यह टेस्ट है। Hello. ' * 15)
 
             r = self._run(['train', '--data', data, '--steps', '15',
                            '--d-model', '16', '--heads', '2', '--layers', '1',
-                           '--vocab', '120', '--block', '12'])
+                           '--vocab', '120', '--block', '12'], ckpt=ckpt)
             self.assertEqual(r.returncode, 0, r.stderr[-400:])
             self.assertIn('params:', r.stdout)
 
-            r2 = self._run(['info'])
+            r2 = self._run(['info'], ckpt=ckpt)
             self.assertEqual(r2.returncode, 0, r2.stderr[-300:])
             self.assertIn('params:', r2.stdout)
 
-            r3 = self._run(['gen', 'नमस्ते', '--tokens', '5', '--seed', '1'])
+            r3 = self._run(['gen', 'नमस्ते', '--tokens', '5', '--seed', '1'], ckpt=ckpt)
             self.assertEqual(r3.returncode, 0, r3.stderr[-300:])
             self.assertGreater(len(r3.stdout.strip()), 0)
 
     def test_gen_without_model_fails_cleanly(self):
         """Model na ho to saaf error, crash nahi."""
-        ck = os.path.join(ROOT, 'checkpoints', 'model.npz')
-        if os.path.exists(ck):
-            self.skipTest('checkpoint maujood hai — skip')
-        r = self._run(['gen', 'test'])
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn('nahi mila', r.stdout.lower() + r.stderr.lower())
+        with tempfile.TemporaryDirectory() as d:
+            ckpt = os.path.join(d, 'empty')
+            r = self._run(['gen', 'test'], ckpt=ckpt)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('nahi mila', (r.stdout + r.stderr).lower())
 
 
 if __name__ == '__main__':

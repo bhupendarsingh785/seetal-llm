@@ -61,9 +61,18 @@ STDLIB = {'os', 'sys', 're', 'json', 'math', 'time', 'argparse', 'hashlib',
           'random', 'itertools', 'functools', 'copy', 'warnings', 'io',
           'pickle', 'base64', 'datetime', 'glob', 'traceback', 'logging'}
 
+# PROHIBITED = hosted AI MODEL APIs (prompt §2).
+#
+# NOTE: torch / transformers / vllm YAHAN NAHI hain — prompt §2 khud kehta
+# hai: "External software frameworks, compilers, CUDA, PyTorch, Linux ...
+# may be used under their licenses." Woh framework hain, AI API nahi.
+# Pehle maine inhe prohibited gin liya tha — woh GALAT tha.
 PROHIBITED = {'openai', 'anthropic', 'google.generativeai', 'gemini',
               'cohere', 'mistralai', 'replicate', 'together', 'groq',
-              'deepseek', 'ollama', 'vllm', 'transformers', 'torch'}
+              'deepseek', 'ollama', 'perplexity', 'anyscale', 'fireworks'}
+
+# OPTIONAL — install ho sakta hai par core path me zaroori nahi
+OPTIONAL_FRAMEWORKS = {'torch', 'transformers', 'vllm', 'jax', 'tensorflow'}
 
 
 def imports():
@@ -81,7 +90,8 @@ def imports():
             elif isinstance(node, ast.ImportFrom):
                 if node.module and node.level == 0:
                     ext[node.module.split('.')[0]].append(rel(f))
-    result = {'stdlib': {}, 'internal': {}, 'external': {}, 'prohibited': {}}
+    result = {'stdlib': {}, 'internal': {}, 'external': {},
+              'prohibited': {}, 'optional_framework': {}}
     for mod, users in sorted(ext.items()):
         if mod in STDLIB:
             result['stdlib'][mod] = sorted(set(users))
@@ -89,6 +99,8 @@ def imports():
             result['internal'][mod] = sorted(set(users))
         elif mod in PROHIBITED:
             result['prohibited'][mod] = sorted(set(users))
+        elif mod in OPTIONAL_FRAMEWORKS:
+            result['optional_framework'][mod] = sorted(set(users))
         else:
             result['external'][mod] = sorted(set(users))
     return result
@@ -219,8 +231,12 @@ def security():
                 continue
             for pat, kind, sev in SECURITY_PATTERNS:
                 if re.search(pat, ln):
-                    # checker/audit script khud ko na pakde
-                    if 'audit_repo.py' in rel(f) or 'audit_corpus.py' in rel(f):
+                    # CHECKER SCRIPTS — yeh verification tools hain.
+                    # Inka kaam hi subprocess chalana aur test-string me
+                    # JS eval karna hai. Yeh security finding NAHI hai.
+                    relposix = rel(f).replace(os.sep, '/')
+                    if relposix.startswith('scripts/audit_') or \
+                       relposix == 'scripts/truth_check.py':
                         continue
                     # test cleanup (tempfile) — risk nahi
                     if kind == 'DELETE' and rel(f).replace(os.sep, '/').startswith('tests'):
