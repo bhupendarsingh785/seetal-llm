@@ -1,156 +1,77 @@
-# seetal-llm
+# SEETAL LLM
 
-**Independent Foundation Model — scratch se, numpy me.**
+**Version 0.3.0 — research baseline + scale-up engineering foundation**
 
-**v0.2.0** — modern architecture (RMSNorm + RoPE + SwiGLU + GQA)
+SEETAL LLM is an independent model research project. This repository currently contains a small NumPy decoder-only Transformer for learning and validating core mechanics, plus a new data-audit, evaluation and resumable-checkpoint layer. It is **not yet a frontier-scale model** and it does not currently contain a trained large language model.
 
-## Kyun
+## What exists in this ZIP
 
-Spec §0: *"Core workflows must not require GPT, Claude, Gemini, DeepSeek,
-or any other external AI inference API."*
-
-Aur yeh woh race hai — GPT, Claude, Gemini, DeepSeek, Kimi, Sarvam.
-Yeh unse compete karne ke liye hai, **unke upar nahi**.
-
-## Kya hai
-
-Ek **poora LLM training pipeline**, zero dependency (sirf numpy):
-
-| hissa | kya |
+| Area | Verified repository state |
 |---|---|
-| **Tokenizer** | BPE — HuggingFace `tokenizers` (tez) ya scratch (fallback) |
-| **Model** | Decoder-only transformer — attention, layernorm, GELU, FFN |
-| **Training** | Adam, gradient clipping, warmup + cosine decay |
-| **Generation** | temperature, top-k, nucleus (top-p) |
-| **Backward** | **manual gradients** — koi autograd nahi |
+| Basic decoder-only Transformer | NumPy implementation with manual gradients |
+| Modern small-model variant | RMSNorm, RoPE, SwiGLU and GQA |
+| Tokenizer | Hugging Face `tokenizers` BPE when installed; scratch byte-BPE fallback |
+| Training | Single-process NumPy Adam loop, gradient clipping, warmup/cosine schedule |
+| Generation | Temperature, top-k and top-p sampling; no KV cache |
+| Tests | 39 original tests plus v0.3.0 infrastructure tests |
+| New v0.3.0 | Validation-loss helper, safe NPZ checkpoint with Adam state, corpus audit and licensed-JSONL exact-dedup utility |
+| Not present yet | Distributed GPU pretraining, MoE, long-context kernels, SFT/RL pipeline, production serving, vision/audio/video encoders |
 
-## Chalao
+## Quick start
 
 ```bash
-pip install numpy tokenizers
+python -m pip install numpy tokenizers
+python -m unittest discover -s tests -v
 
-# train
-python3 -m seetal_llm.cli train --data data/corpus.txt --steps 600
+# Inspect the bundled corpora before considering any training use.
+python scripts/audit_corpus.py data/corpus.txt data/corpus-big.txt
 
-# generate
-python3 -m seetal_llm.cli gen "सीखना" --tokens 30
-
-# info
-python3 -m seetal_llm.cli info
-
-# test
-python3 -m unittest tests.test_llm -v
+# Existing small-model demo:
+python -m seetal_llm.cli train --data data/corpus.txt --steps 100
+python -m seetal_llm.cli gen "नमस्ते" --tokens 30
 ```
 
-## Naapa — asli result (v0.2)
+The corpus audit writes a JSON report and explicitly marks files **UNVERIFIED** until source and license provenance are supplied. It does not download, publish or approve data.
 
-**Corpus:** 551,000 chars (424x bada v0.1 se) — 71,831 Devanagari chars
+## Important data finding
 
-```
-tokens: 248,417 · vocab: 2000
-params: 778,080
-step    0  loss 7.6243
-step  200  loss 5.5539
-step  400  loss 5.1113
-step  600  loss 4.1413
-step 1199  loss 4.8226  (avg 4.3186)
-time: 76s (1 CPU core, 1 GB RAM)
+The ZIP contains:
+- `data/corpus.txt`: 1,294 characters.
+- `data/corpus-big.txt`: 550,994 characters.
 
-loss 7.624 -> 4.286
-```
+The larger file is a mixed conversational/specification-style text corpus, not a documented, licensed, deduplicated foundation-model dataset. Its contents include assistant-style responses and project specifications. Do not treat the README's historical training metrics as reproduced by this ZIP. A falling training loss on this small corpus is not evidence of broad language competence.
 
-**Generate:**
-```
-[सीखना]  सीखनाहिए। ताहिए। किस्धारे सुँन
-[भारत]   भारतिस्हिया के लिसी और प्यक्या हो।
-```
+## Architecture decision
 
-### v0.1 vs v0.2
+Keep two code paths deliberately separate:
 
-| | v0.1 | v0.2 |
-|---|---|---|
-| architecture | LayerNorm+GELU (2017) | **RMSNorm+RoPE+SwiGLU+GQA** |
-| corpus | 1,294 chars | **551,000 chars** |
-| params | 204,608 | **778,080** |
-| vocab | 400 | **2000** |
-| loss | 6.21 → 0.83 (chhote data par) | 7.62 → **4.29** (asli data par) |
+1. **NumPy research path** — readable implementation for numerical checks, tiny experiments and CPU-only education.
+2. **Scale training path (next milestone)** — PyTorch-native training built on a maintained distributed stack such as PyTorch TorchTitan; use NVIDIA Megatron Core where the hardware and engineering team justify its complexity. Do not try to scale the manual NumPy backward pass into a multi-node trainer.
 
-**v0.1 ka loss chhota dikhta tha kyunki data 1.3 KB tha — model rat gaya
-tha, seekha nahi.** v0.2 ka 4.29 asli hai, 551 KB par.
+Do not replace the small research implementation until a parity suite proves the replacement correct.
 
-## Architecture — v0.2 MODERN (LLaMA-style)
+## Roadmap and engineering requirements
 
-v0.1 me 2017 ka basic transformer tha. v0.2 me **aaj ke LLM ke chaar
-components** — jo LLaMA 2/3, Mistral, Qwen, Gemma use karte hain:
+Read these before implementing scale:
+- `docs/ARCHITECTURE_2026.md`
+- `docs/ROADMAP_2026.md`
+- `docs/DATA_GOVERNANCE.md`
+- `docs/EVALUATION_AND_RELEASE_GATES.md`
+- `docs/COMPUTE_REALITY.md`
+- `docs/RESEARCH_REFERENCES.md`
 
-| # | kya | kyun | paper |
-|---|---|---|---|
-| 1 | **RMSNorm** | LayerNorm se tez, mean-centering nahi | Zhang & Sennrich 2019 |
-| 2 | **RoPE** | rotation se relative position — free | Su et al. 2021 |
-| 3 | **SwiGLU** | GELU se behtar perplexity | Shazeer 2020 |
-| 4 | **GQA** | KV heads kam — memory + speed | Ainslie et al. 2023 |
+Configuration templates are in `configs/`. They are planning examples, not validated training recipes.
 
-```
-token embedding
-  -> [RMSNorm -> RoPE Attention (GQA) -> +residual] x N
-  -> [RMSNorm -> SwiGLU -> +residual] x N
-  -> RMSNorm -> Linear -> logits
-```
+## Reproducibility
 
-**Untied** output projection. (v0.1 me gradient check ne bug pakda tha:
-`wout = tok_emb.copy()` par backward me tying likha tha — gradient galat.)
+Every experiment must record:
+- source commit and dirty-tree state;
+- exact model/config/tokenizer revision;
+- dataset manifest, license, hashes and filtering pipeline version;
+- seed, software versions, hardware, precision and parallelism;
+- training tokens, steps, throughput, validation loss/perplexity and checkpoint hashes;
+- evaluation harness version, task versions, prompt templates and raw outputs.
 
-## Gradient check — sabse zaroori test
+## License and data
 
-```python
-# analytic vs numerical — 6/6 OK
-L0.wq      num=-0.003658 ana=-0.003658 OK
-L0.w1      num=+0.001013 ana=+0.001013 OK
-lnf_g      num=+0.057731 ana=+0.057722 OK
-tok_emb    num=+0.000000 ana=+0.000000 OK
-wout       num=-0.097203 ana=-0.097203 OK
-pos_emb    num=-0.056652 ana=-0.056652 OK
-```
-
-**Yeh check na hota to galat gradient se training kabhi kaam nahi karti.**
-
-## Research
-
-- Vaswani et al. 2017 — Attention Is All You Need
-- Radford et al. 2019 — GPT-2
-- Sennrich et al. 2016 — BPE
-- Ba, Kiros, Hinton 2016 — Layer Normalization
-- Hendrycks & Gimpel 2016 — GELU
-- Kingma & Ba 2015 — Adam
-- Pascanu et al. 2013 — gradient clipping
-- Loshchilov & Hutter 2019 — warmup + cosine
-- Holtzman et al. 2019 — nucleus sampling
-
-## Kya abhi nahi
-
-| cheez | halat |
-|---|---|
-| **Scale** | 778K params — GPT-4 ~1.8T. Bahut door |
-| **Data** | 551 KB. Asli model ko **TB** chahiye |
-| **GPU** | nahi — 1 CPU core, 1 GB RAM |
-| **Hindi corpus** | 72K Devanagari chars — kam hai |
-| **Tokenizer vocab** | 2000 — asli model 32K-128K |
-| **MoE** | nahi — sirf dense |
-| **Instruction tuning** | nahi — sirf pretraining |
-| **Evaluation** | nahi — loss ke alawa (perplexity bhi nahi) |
-| **Checkpoint resume** | nahi — har baar shuru se |
-
-## Rasta aage
-
-```
-abhi:      200K params, 1.3 KB data, 1 CPU core
-agle:      10M params, MB data, CPU (zyda der)
-phir:      GPU chahiye — tabhi 100M+ ho sakta hai
-```
-
-**Yeh shuruaat hai, manzil nahi.** Par pipeline **poora** hai — data se
-text tak, sab scratch se.
-
-## License
-
-Apache-2.0
+The source code is Apache-2.0. This license does **not** grant rights to third-party text, model weights, datasets, images, audio or video included or later downloaded. Track those rights separately.

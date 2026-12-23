@@ -1,0 +1,12 @@
+# Optional research stack; install in a dedicated environment and pin exact versions.
+# Select CUDA/ROCm/CPU PyTorch wheel from the official PyTorch selector first.
+torch
+transformers
+datasets
+accelerate
+tokenizers
+safetensors
+peft
+trl
+# vllm and torchtitan have hardware/version-specific installation requirements;
+# install only after matching the official compatibility matrix.

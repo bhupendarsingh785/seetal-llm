@@ -133,8 +133,15 @@ class ModernTransformer:
         self.max_len = max_len
         self.d_head = d_model // n_heads
         self.gqa = self.n_heads // self.n_kv_heads
-        assert d_model % n_heads == 0
-        assert n_heads % self.n_kv_heads == 0
+        assert d_model % n_heads == 0, f'd_model={d_model} n_heads={n_heads} se divide hona chahiye'
+        assert n_heads % self.n_kv_heads == 0, f'n_heads={n_heads} n_kv_heads={self.n_kv_heads} se divide hona chahiye'
+        # BUG THA: odd d_head (jaise d_model=24, n_heads=8 -> 3) par model
+        # BAN jaata tha par FORWARD par crash — silent failure.
+        # RoPE do-do element ko rotate karta hai, isliye d_head EVEN hona chahiye.
+        # Naapa: ModernTransformer(20, d_model=24, n_heads=8) -> forward crash.
+        assert self.d_head % 2 == 0, (
+            f'd_head={self.d_head} odd hai (d_model={d_model} / n_heads={n_heads}). '
+            f'RoPE ko even d_head chahiye — d_model ya n_heads badlo.')
 
         # SwiGLU hidden — multiple of 8 for speed
         hidden = int(d_model * ffn_mult)

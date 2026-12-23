@@ -1,5 +1,6 @@
 """test_llm.py — seetal-llm ke core test."""
 import os
+import json
 import sys
 import unittest
 
@@ -344,3 +345,150 @@ class TestModernModel(unittest.TestCase):
         h = train(m, ids, steps=60, block=16, batch_size=2, lr=3e-3,
                   warmup=10, verbose=False)
         self.assertLess(h['final'], h['loss'][0])
+
+
+class TestResearchInfrastructure(unittest.TestCase):
+    def test_validation_loss_is_deterministic(self):
+        from seetal_llm.evaluate import evaluate_loss
+        t = train_tokenizer(TEXT, vocab_size=200)
+        ids = np.array(t.encode(TEXT), dtype=np.int64)
+        m = ModernTransformer(int(ids.max()) + 1, d_model=16, n_heads=2,
+                              n_kv_heads=1, n_layers=1, max_len=8, seed=17)
+        a = evaluate_loss(m, ids, block=8, batch_size=2, batches=3, seed=99)
+        b = evaluate_loss(m, ids, block=8, batch_size=2, batches=3, seed=99)
+        self.assertEqual(a, b)
+        self.assertGreater(a["perplexity"], 0)
+
+    def test_evaluate_rejects_short_data(self):
+        from seetal_llm.evaluate import evaluate_loss
+        with self.assertRaises(ValueError):
+            evaluate_loss(self._tiny_model(), np.arange(8), block=8)
+
+    def _tiny_model(self):
+        return ModernTransformer(20, d_model=8, n_heads=2, n_kv_heads=1,
+                                 n_layers=1, max_len=8, seed=1)
+
+    def test_checkpoint_roundtrip_includes_optimizer(self):
+        from seetal_llm.checkpoint import save_checkpoint, load_checkpoint
+        import tempfile
+        m = self._tiny_model()
+        ids = np.array([[1, 2, 3, 4]], dtype=np.int64)
+        logits = m.forward(ids)
+        _, dl = cross_entropy(logits, np.array([[2, 3, 4, 5]]))
+        m.backward(dl)
+        m.step(lr=1e-3)
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "resume.npz")
+            save_checkpoint(path, m, step=1, extra={"run_id": "test"})
+            restored, meta = load_checkpoint(path)
+            self.assertEqual(restored.t, m.t)
+            self.assertEqual(meta["extra"]["run_id"], "test")
+            for name in m.p:
+                np.testing.assert_array_equal(restored.p[name], m.p[name])
+                np.testing.assert_array_equal(restored.m[name], m.m[name])
+                np.testing.assert_array_equal(restored.v[name], m.v[name])
+
+    def test_basic_checkpoint_roundtrip_includes_optimizer(self):
+        from seetal_llm.checkpoint import save_checkpoint, load_checkpoint
+        import tempfile
+        m = Transformer(20, d_model=8, n_heads=2, n_layers=1, max_len=8, seed=2)
+        ids = np.array([[1, 2, 3]], dtype=np.int64)
+        logits = m.forward(ids)
+        _, dl = cross_entropy(logits, np.array([[2, 3, 4]]))
+        m.backward(dl)
+        m.step(lr=1e-3)
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "basic.npz")
+            save_checkpoint(path, m)
+            restored, _ = load_checkpoint(path)
+            self.assertIsInstance(restored, Transformer)
+            for name in m.p:
+                np.testing.assert_array_equal(restored.p[name], m.p[name])
+                np.testing.assert_array_equal(restored.m[name], m.m[name])
+
+    def test_corpus_audit_marks_license_unverified(self):
+        from seetal_llm.data import audit_text_file
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False) as f:
+            f.write("alpha\nbeta\nalpha\n")
+            path = f.name
+        try:
+            report = audit_text_file(path)
+            self.assertEqual(report["license_status"], "UNVERIFIED")
+            self.assertFalse(report["training_approved"])
+            self.assertEqual(report["duplicate_line_count"], 1)
+        finally:
+            os.unlink(path)
+
+    def test_jsonl_manifest_requires_license_and_deduplicates(self):
+        from seetal_llm.data import build_manifest
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, "in.jsonl")
+            dst = os.path.join(d, "out.jsonl")
+            row = {"text": "This is a sufficiently long verified training example.",
+                   "source": "unit-test", "license": "CC-BY-4.0", "language": "en"}
+            with open(src, "w", encoding="utf-8") as f:
+                f.write(json.dumps(row) + "\n")
+                f.write(json.dumps(row) + "\n")
+                bad = dict(row, license="unknown")
+                f.write(json.dumps(bad) + "\n")
+            result = build_manifest(src, dst, min_chars=10)
+            self.assertEqual(result["kept"], 1)
+            self.assertEqual(result["exact_duplicates"], 1)
+            self.assertEqual(result["rejected"], 1)
+
+
+class TestRegressions(unittest.TestCase):
+    """Asli bugs jo bug hunt me mile — dobara na aayein."""
+
+    def test_odd_d_head_rejected_clearly(self):
+        """BUG: d_model=24, n_heads=8 -> d_head=3 (odd).
+        Model BAN jaata tha par FORWARD par crash karta tha (silent failure).
+        Ab construction par saaf error aata hai."""
+        with self.assertRaises(AssertionError) as ctx:
+            ModernTransformer(20, d_model=24, n_heads=8, n_kv_heads=2,
+                              n_layers=1, max_len=8)
+        self.assertIn('even', str(ctx.exception))
+
+    def test_even_d_head_works(self):
+        m = ModernTransformer(20, d_model=32, n_heads=8, n_kv_heads=2,
+                              n_layers=1, max_len=8)
+        self.assertEqual(m.d_head, 4)
+        self.assertTrue(np.isfinite(m.forward(np.array([[1, 2, 3]]))).all())
+
+    def test_mqa_single_kv_head(self):
+        """GQA ka extreme — 1 KV head."""
+        m = ModernTransformer(20, d_model=16, n_heads=4, n_kv_heads=1,
+                              n_layers=1, max_len=8)
+        self.assertEqual(m.gqa, 4)
+        self.assertTrue(np.isfinite(m.forward(np.array([[1, 2, 3]]))).all())
+
+    def test_gqa_equals_mha_when_full(self):
+        """n_kv_heads == n_heads -> GQA = MHA."""
+        m = ModernTransformer(20, d_model=16, n_heads=4, n_kv_heads=4,
+                              n_layers=1, max_len=8)
+        self.assertEqual(m.gqa, 1)
+
+    def test_rmsnorm_zeros_no_nan(self):
+        """RMSNorm zeros par NaN nahi dena chahiye."""
+        out, _ = rmsnorm(np.zeros((1, 4, 16), np.float32), np.ones(16, np.float32))
+        self.assertTrue(np.isfinite(out).all())
+
+    def test_evaluate_returns_perplexity(self):
+        from seetal_llm.evaluate import evaluate_loss
+        t = train_tokenizer(TEXT, vocab_size=200)
+        ids = np.array(t.encode(TEXT))
+        m = ModernTransformer(int(ids.max()) + 1, d_model=16, n_heads=4,
+                              n_kv_heads=2, n_layers=1, max_len=16, seed=1)
+        r = evaluate_loss(m, ids, block=8, batch_size=2, batches=2)
+        self.assertTrue(np.isfinite(r['loss']))
+        self.assertGreater(r['perplexity'], 0)
+        self.assertEqual(r['batches'], 2)
+
+    def test_8_layers_finite(self):
+        """Deep model — gradient blow-up nahi hona chahiye."""
+        m = ModernTransformer(20, d_model=16, n_heads=4, n_kv_heads=2,
+                              n_layers=8, max_len=8, seed=1)
+        out = m.forward(np.array([[1, 2, 3]]))
+        self.assertTrue(np.isfinite(out).all())

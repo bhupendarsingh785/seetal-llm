@@ -1,0 +1,33 @@
+{
+  "name": "seetal-pytorch-scale-template",
+  "status": "PLANNING_ONLY_NOT_RUN",
+  "backend": "pytorch_torchtitan",
+  "precision": "bf16_if_supported_else_fp32",
+  "parallelism": {
+    "data_parallel": "FSDP2",
+    "tensor_parallel": 1,
+    "pipeline_parallel": 1,
+    "context_parallel": 1,
+    "expert_parallel": 1
+  },
+  "activation_checkpointing": true,
+  "checkpoint": {
+    "interval_tokens": 100000000,
+    "async": true,
+    "save_optimizer": true,
+    "save_rng": true
+  },
+  "validation": {
+    "interval_tokens": 50000000,
+    "document_level_split": true
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "schedule": "warmup_stable_decay_or_cosine",
+    "gradient_clip_norm": 1.0
+  },
+  "notes": [
+    "Values are placeholders; run hardware sizing and throughput pilot before use",
+    "Do not enable FP8/MoE/parallelism axes without hardware and correctness validation"
+  ]
+}

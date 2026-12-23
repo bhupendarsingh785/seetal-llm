@@ -17,6 +17,10 @@ import numpy as np
 
 def get_batch(data, block, batch_size, rng):
     """Random windows — (B, block) input aur target."""
+    if block < 1 or batch_size < 1:
+        raise ValueError("block and batch_size must be positive")
+    if len(data) <= block + 1:
+        raise ValueError("data must contain more than block + 1 tokens")
     ix = rng.integers(0, len(data) - block - 1, size=batch_size)
     x = np.stack([data[i:i + block] for i in ix])
     y = np.stack([data[i + 1:i + block + 1] for i in ix])

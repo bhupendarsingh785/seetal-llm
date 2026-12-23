@@ -1,0 +1,20 @@
+{
+  "name": "seetal-dense-small-debug",
+  "status": "EXPERIMENTAL_TEMPLATE_NOT_A_FRONTIER_RECIPE",
+  "architecture": "decoder_only_transformer",
+  "backend": "numpy_reference",
+  "vocab_size": 512,
+  "d_model": 128,
+  "n_heads": 4,
+  "n_kv_heads": 2,
+  "n_layers": 4,
+  "max_len": 256,
+  "ffn_multiplier": 2.6666667,
+  "precision": "float32",
+  "seed": 42,
+  "notes": [
+    "CPU research/debug only",
+    "Do not interpret parameter count as capability",
+    "Train/validation split must be document-level before tokenization"
+  ]
+}
