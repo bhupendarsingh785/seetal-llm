@@ -65,16 +65,16 @@
  {
   "claim": "training se loss girta hai",
   "stated": "< first loss",
-  "measured": "5.644 -> 2.290",
+  "measured": "6.177 -> 4.596",
   "ok": true,
   "detail": ""
  },
  {
   "claim": "KV cache tez (ya barabar)",
   "stated": ">= 0.9x (chhote model par kam fayda)",
-  "measured": "19.9x",
+  "measured": "2.6x",
   "ok": true,
-  "detail": "plain 11ms, cache 1ms \u2014 bade model/lambi sequence par fayda zyada"
+  "detail": "plain 11ms, cache 4ms \u2014 bade model/lambi sequence par fayda zyada"
  },
  {
   "claim": "tests pass karte hain",

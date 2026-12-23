@@ -2,8 +2,8 @@
  "root": "/tmp/sllm",
  "inventory": {
   "files": 61,
-  "total_bytes": 1982480,
-  "total_lines": 27650,
+  "total_bytes": 1986582,
+  "total_lines": 27751,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -171,13 +171,13 @@
     "file": "reports/leak_check.json",
     "bytes": 33,
     "lines": 4,
-    "sha256": "832e6a789cc5befd"
+    "sha256": "2bcbb624a2abbbcc"
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 12888,
+    "bytes": 12889,
     "lines": 652,
-    "sha256": "5bff1a99215d5947"
+    "sha256": "767a0dd470f52af2"
    },
    {
     "file": "reports/self_upgrade.json",
@@ -189,7 +189,7 @@
     "file": "reports/truth_check.json",
     "bytes": 1532,
     "lines": 86,
-    "sha256": "e103a09bde186829"
+    "sha256": "db9d3f64a9c95021"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -223,9 +223,9 @@
    },
    {
     "file": "scripts/build_model.py",
-    "bytes": 2261,
-    "lines": 67,
-    "sha256": "33fcbda5763f57a4"
+    "bytes": 3008,
+    "lines": 81,
+    "sha256": "ca1e18293f79222c"
    },
    {
     "file": "scripts/export_web.py",
@@ -247,15 +247,15 @@
    },
    {
     "file": "scripts/self_upgrade.py",
-    "bytes": 8818,
-    "lines": 253,
-    "sha256": "94a057eca7865928"
+    "bytes": 9620,
+    "lines": 277,
+    "sha256": "bd6fe8ecfcb84627"
    },
    {
     "file": "scripts/truth_check.py",
-    "bytes": 9070,
-    "lines": 209,
-    "sha256": "a0c2374e37db540a"
+    "bytes": 11622,
+    "lines": 272,
+    "sha256": "70f8610fd441dbe3"
    },
    {
     "file": "seetal_llm/__init__.py",
@@ -532,7 +532,7 @@
   }
  },
  "symbols": {
-  "functions": 79,
+  "functions": 80,
   "classes": 30,
   "functions_without_doc": 43,
   "longest": [
@@ -555,7 +555,7 @@
    {
     "file": "scripts/self_upgrade.py",
     "name": "main",
-    "line": 175,
+    "line": 199,
     "args": 0,
     "doc": false,
     "lines": 71
@@ -590,7 +590,7 @@
     "scripts/export_web.py:124",
     "scripts/history_scan.py:99",
     "scripts/leak_check.py:144",
-    "scripts/self_upgrade.py:175",
+    "scripts/self_upgrade.py:199",
     "seetal_llm/cli.py:115"
    ]
   },

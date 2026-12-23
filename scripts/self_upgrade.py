@@ -69,10 +69,34 @@ def sh(cmd, t=300, cwd=None):
 
 
 def step(name, cmd, t=300):
-    """Ek check chalao. (ok, summary)"""
+    """Ek check chalao. (ok, summary)
+
+    FAIL par TRACEBACK bhi laao — sirf last line nahi.
+    BUG THA: sirf aakhri line leta tha, isliye CI me traceback gum ho
+    jaata tha aur pata nahi chalta tha kahan toota.
+    """
     rc, out = sh(cmd, t)
-    tail = [l for l in out.strip().split('\n') if l.strip()][-1:] or ['']
-    return rc == 0, tail[0][:110]
+    lines = [l for l in out.strip().split('\n') if l.strip()]
+    if rc == 0:
+        return True, (lines[-1][:110] if lines else 'OK')
+    # FAIL — error line + uske pehle ka context
+    err = None
+    for l in reversed(lines):
+        if any(k in l for k in ('Error', 'error', 'Exception', 'FAIL', '❌')):
+            err = l.strip()
+            break
+    if err is None:
+        err = lines[-1].strip() if lines else 'unknown'
+    # traceback ka aakhri 'File ... line N' bhi
+    loc = None
+    for l in reversed(lines):
+        if '.py' in l and 'line' in l:
+            loc = l.strip()
+            break
+    detail = err[:110]
+    if loc and loc not in err:
+        detail += ' @ ' + loc[:80]
+    return False, detail
 
 
 # ══════════════ 1. NAAPO ══════════════
