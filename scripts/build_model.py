@@ -58,7 +58,19 @@ def main():
     m = ModernTransformer(int(vsize), d_model=64, n_heads=4,
                           n_kv_heads=2, n_layers=3, max_len=64, seed=1)
     m.save(CKPT)
-    print(f"model banaya: {CKPT}")
+    # TOKENIZER BHI SAVE KARO — model ke saath, warna mismatch.
+    #
+    # BUG: model placeholder corpus se banta tha (vocab 118), par
+    # truth_check committed tokenizer (443) use karta tha ->
+    # 'index 224 out of bounds for axis 0 with size 118' (CI run 51388356401).
+    # Tokenizer aur model ka vocab HAMESHA match karna chahiye.
+    tok_path = os.path.join(os.path.dirname(CKPT), "tokenizer.json")
+    try:
+        tok.save(tok_path)
+        print(f"tokenizer banaya: {tok_path}")
+    except Exception as e:
+        print(f"tokenizer save fail: {e}")
+    print(f"model banaya: {CKPT} (vocab {vsize})")
     return 0
 
 

@@ -76,6 +76,23 @@ if os.path.exists(web_model):
     # JS vs Python logits
     mw = ModernTransformer.load(os.path.join(ROOT, 'checkpoints', 'model.npz'))
 
+    # TOKENIZER — checkpoint ke saath wala pehle, warna committed wala.
+    # Warna model (118 vocab) aur tokenizer (443) match nahi karte.
+    _tok_paths = [os.path.join(ROOT, 'checkpoints', 'tokenizer.json'),
+                  os.path.join(ROOT, 'tokenizer.json')]
+    _tok = None
+    for _tp in _tok_paths:
+        if os.path.exists(_tp):
+            try:
+                from seetal_llm.tokenizer import HFTokenizer
+                _tok = HFTokenizer.load(_tp)
+                print(f'NOTE: tokenizer {_tp} se load hua')
+                break
+            except Exception as _e:
+                print(f'NOTE: tokenizer load fail {_tp}: {_e}')
+    if _tok is not None and hasattr(_tok, 'vocab_size') is False:
+        pass
+
     # TOKEN IDS — hardcoded nahi, vocab se nikalo.
     #
     # BUG: `ids = [10, 20, 30, 40, 50]` hardcoded the. CI me chhote corpus
@@ -129,7 +146,7 @@ if r.returncode == 0:
 # ── 4. TRAINING CLAIM ───────────────────────────────────────────
 print('\n-- 4. TRAINING REDUCES LOSS --')
 from seetal_llm.train import train
-from seetal_llm.tokenizer import train_tokenizer
+from seetal_llm.tokenizer import train_tokenizer, HFTokenizer
 
 # CORPUS — repo me NAHI hai (gitignored, private data).
 #
@@ -147,7 +164,22 @@ else:
     TEXT = ('seetal hindi test corpus ' * 200)
     CORPUS_AVAILABLE = False
     print(f'NOTE: {_corpus_path} nahi mila — corpus wale claims SKIP honge')
-tok = train_tokenizer(TEXT, vocab_size=200)
+# TOKENIZER — model ke saath MATCH karna chahiye.
+#
+# BUG: yahan naya tokenizer ban raha tha (vocab 200). Model ka vocab
+# alag hota tha (CI me 118/277) -> generate() me
+# 'index 222 out of bounds for axis 0 with size 221' (run 51388356401).
+#
+# FIX: checkpoint ke saath wala tokenizer load karo. Na mile to
+# model ke vocab size se hi banao — taki match kare.
+_tok_path = os.path.join(ROOT, 'checkpoints', 'tokenizer.json')
+if os.path.exists(_tok_path):
+    tok = HFTokenizer.load(_tok_path)
+    print(f'NOTE: tokenizer checkpoint se load ({_tok_path})')
+else:
+    _mvocab = int(mt.vocab_size) if 'mt' in dir() and hasattr(mt, 'vocab_size') else 200
+    tok = train_tokenizer(TEXT, vocab_size=max(64, _mvocab))
+    print(f'NOTE: tokenizer naya banaya (vocab {max(64, _mvocab)})')
 ids_arr = np.array(tok.encode(TEXT))
 mt = ModernTransformer(int(ids_arr.max()) + 1, d_model=32, n_heads=4,
                        n_kv_heads=2, n_layers=2, max_len=16, seed=5)
