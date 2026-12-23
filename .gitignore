@@ -1,6 +1,33 @@
+# ── PYTHON ──
 __pycache__/
 *.pyc
-checkpoints/
-*.npz
 .venv/
 venv/
+
+# ── MODEL WEIGHTS — repo me KABHI nahi ──
+# Kyun: weights me training data ka nishaan hota hai. Public repo me
+# daalna = data leak.
+checkpoints/
+*.npz
+web/model.json
+
+# ── TRAINING DATA — repo me KABHI nahi ──
+# Kyun: corpus private instructions/conversations se bana hai.
+# Yeh Arjun ka data hai — public repo me nahi jaana chahiye.
+data/*.txt
+data/*.jsonl
+data/*.json
+!data/.gitkeep
+
+# ── SECRETS ──
+.env
+.env.*
+keys.env
+*.key
+*.pem
+secrets.json
+credentials.json
+
+# ── REPORTS (mein user data ho sakta hai) ──
+reports/*.json
+mapping/*.json
