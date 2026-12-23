@@ -26,7 +26,36 @@ def main():
     else:
         text = ("seetal hindi test corpus " * 800)
     tok = train_tokenizer(text, vocab_size=600)
-    m = ModernTransformer(tok.get_vocab_size(), d_model=64, n_heads=4,
+
+    # TOKENIZER KA TYPE BADALTA HAI — do bug isse hue:
+    #   CI (run 51387339470): 'ScratchBPE' has no attribute 'get_vocab_size'
+    #   local:                'HFTokenizer' has no attribute 'vocab_size'
+    #
+    # Kyun: `train_tokenizer` tokenizers library mile to HFTokenizer
+    # deta hai, warna ScratchBPE. Dono ke attributes alag hain.
+    #
+    # FIX: teenon naam try karo, jo mile woh use karo.
+    # HFTokenizer ke andar asli tokenizer `.tok` me hai — wahan
+    # get_vocab_size() milta hai. ScratchBPE me seedha .vocab_size.
+    vsize = None
+    candidates = [tok]
+    if getattr(tok, "tok", None) is not None:
+        candidates.insert(0, tok.tok)          # andar wala pehle
+    for obj in candidates:
+        for attr in ("get_vocab_size", "vocab_size", "size"):
+            v = getattr(obj, attr, None)
+            if v is None:
+                continue
+            vsize = v() if callable(v) else v
+            if vsize:
+                break
+        if vsize:
+            break
+    if not vsize:
+        raise SystemExit(f"tokenizer ka vocab size nahi mila: {type(tok).__name__}")
+    print(f"tokenizer: {type(tok).__name__} | vocab {vsize}")
+
+    m = ModernTransformer(int(vsize), d_model=64, n_heads=4,
                           n_kv_heads=2, n_layers=3, max_len=64, seed=1)
     m.save(CKPT)
     print(f"model banaya: {CKPT}")
