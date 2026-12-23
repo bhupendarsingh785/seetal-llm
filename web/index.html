@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>seetal-llm — browser inference</title>
+<style>
+  :root { --bg:#0b1020; --fg:#e8ecff; --dim:#8b93b8; --acc:#5b8cff; --ok:#38d39f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+         background:var(--bg); color:var(--fg); padding:24px; }
+  .wrap { max-width:820px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--dim); font-size:13px; margin-bottom:20px; }
+  .card { background:#141a30; border:1px solid #232b4a; border-radius:10px;
+          padding:16px; margin-bottom:14px; }
+  textarea, input[type=text] { width:100%; background:#0e1428; color:var(--fg);
+    border:1px solid #2a3358; border-radius:8px; padding:10px 12px; font:inherit;
+    font-family:inherit; resize:vertical; }
+  button { background:var(--acc); color:#fff; border:0; border-radius:8px;
+           padding:10px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .out { white-space:pre-wrap; word-break:break-word; min-height:60px;
+         background:#0e1428; border:1px solid #2a3358; border-radius:8px;
+         padding:12px; margin-top:10px; font-size:16px; }
+  .meta { color:var(--dim); font-size:12px; }
+  .ok { color:var(--ok); }
+  .bad { color:#ff6b6b; }
+  label { color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>seetal-llm</h1>
+  <div class="sub">Independent foundation model — <b>browser me chal raha hai</b>. Koi server nahi, koi API nahi.</div>
+
+  <div class="card" id="status-card">
+    <div class="meta" id="status">model load ho raha hai…</div>
+  </div>
+
+  <div class="card">
+    <label for="prompt">Prompt</label>
+    <textarea id="prompt" rows="2">सीखना</textarea>
+    <div class="row">
+      <label>tokens <input type="text" id="ntok" value="25" size="4"></label>
+      <label>temp <input type="text" id="temp" value="0.8" size="4"></label>
+      <button id="go">Generate</button>
+    </div>
+    <div class="out" id="out"></div>
+    <div class="meta" id="timing"></div>
+  </div>
+
+  <div class="card">
+    <div class="meta" id="info">—</div>
+  </div>
+</div>
+
+<script src="infer.js"></script>
+<script>
+(function () {
+  'use strict';
+  let model = null;
+
+  const $ = id => document.getElementById(id);
+
+  fetch('model.json')
+    .then(r => r.json())
+    .then(payload => {
+      const t0 = performance.now();
+      model = new SeetalLLM(payload);
+      const ms = (performance.now() - t0).toFixed(0);
+      $('status').innerHTML = '<span class="ok">✅ model load hua</span> — ' +
+        payload.meta.params.toLocaleString() + ' params, ' + ms + ' ms';
+      $('info').textContent =
+        'layers ' + payload.meta.n_layers +
+        ' · d_model ' + payload.meta.d_model +
+        ' · heads ' + payload.meta.n_heads + '/' + payload.meta.n_kv_heads +
+        ' · max_len ' + payload.meta.max_len +
+        ' · vocab ' + payload.meta.vocab_size;
+      window.__ready = true;
+    })
+    .catch(e => {
+      $('status').innerHTML = '<span class="bad">❌ load fail: ' + e.message + '</span>';
+      window.__ready = false;
+    });
+
+  $('go').addEventListener('click', function () {
+    if (!model) return;
+    const prompt = $('prompt').value || 'सीखना';
+    const n = parseInt($('ntok').value, 10) || 20;
+    const temp = parseFloat($('temp').value) || 0.8;
+
+    $('go').disabled = true;
+    $('out').textContent = '…';
+
+    setTimeout(function () {
+      const t0 = performance.now();
+      // prompt encode — vocab se sabse lamba match (simple)
+      const ids = encodePrompt(prompt);
+      const outIds = model.generate(ids, n, { temperature: temp, seed: 42 });
+      const text = model.decode(outIds);
+      const ms = performance.now() - t0;
+
+      $('out').textContent = prompt + text;
+      $('timing').textContent = n + ' tokens · ' + ms.toFixed(0) + ' ms · ' +
+        (n / (ms / 1000)).toFixed(1) + ' tok/s';
+      $('go').disabled = false;
+      window.__lastOutput = prompt + text;
+      window.__lastMs = ms;
+    }, 10);
+  });
+
+  /** Prompt ko token ids me — greedy longest match over vocab bytes. */
+  function encodePrompt(text) {
+    const bytes = new TextEncoder().encode(text);
+    const ids = [];
+    let i = 0;
+    // vocab: id -> Uint8Array
+    const table = [];
+    for (const k in model.vocab) {
+      const bin = atob(model.vocab[k]);
+      const arr = new Uint8Array(bin.length);
+      for (let j = 0; j < bin.length; j++) arr[j] = bin.charCodeAt(j);
+      table.push([parseInt(k, 10), arr]);
+    }
+    table.sort((a, b) => b[1].length - a[1].length);
+
+    while (i < bytes.length) {
+      let matched = false;
+      for (const [id, arr] of table) {
+        if (arr.length === 0 || i + arr.length > bytes.length) continue;
+        let ok = true;
+        for (let j = 0; j < arr.length; j++) {
+          if (bytes[i + j] !== arr[j]) { ok = false; break; }
+        }
+        if (ok) { ids.push(id); i += arr.length; matched = true; break; }
+      }
+      if (!matched) { ids.push(bytes[i]); i++; }
+    }
+    return ids.length ? ids : [0];
+  }
+})();
+</script>
+</body>
+</html>
