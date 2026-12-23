@@ -23,18 +23,19 @@ Status vocabulary: `DONE` means code exists and the named tests pass; `PARTIAL` 
 
 Acceptance: 100% of admitted samples carry source and rights metadata; zero train/eval overlap under configured exact and near-dedup checks; sampled human audit passes the published threshold.
 
-## Milestone 2 — scalable dense backend (PLANNED)
-- [ ] New PyTorch backend separate from NumPy reference.
-- [ ] Forward/backward parity tests on tiny models.
-- [ ] BF16 and FP32 numerical tests; FP8 only on supported hardware.
-- [ ] FlashAttention/FlexAttention backend with fallback.
-- [ ] FSDP2/DDP first; TP/PP/CP only when scale requires them.
-- [ ] Activation checkpointing and memory profiling.
-- [ ] Distributed checkpoint save/load and fault-injection resume test.
-- [ ] Data loader with deterministic sharding, packing and worker seeding.
-- [ ] Validation every N tokens; early stopping is not a substitute for scaling analysis.
+## Milestone 2 — scalable dense backend (PARTIAL)
+- [x] New PyTorch backend separate from NumPy reference.
+- [x] Tiny-model forward/backward and cache parity tests.
+- [x] CPU FP32 tests; CUDA BF16/FP16 numerical tests remain unverified.
+- [ ] FlashAttention/FlexAttention backend with correctness fallback.
+- [x] DDP and FSDP2 `fully_shard` reference trainer.
+- [ ] Block-wise FSDP2, TP/PP/CP/EP, activation checkpointing and GPU memory profiling.
+- [x] DDP checkpoint and FSDP2 distributed checkpoint save/resume smoke tests.
+- [x] Config-driven `.npy` token dataset with `DistributedSampler`.
+- [ ] Packed sequences, deterministic worker state, validation during PyTorch training and fault-injection recovery.
 
-Acceptance: loss convergence reproducible across at least two seeds; interrupted run resumes to numerically consistent state; no silent sample duplication or skipped shards.
+Acceptance: NOT MET. Only CPU/Gloo two-process smoke was run; no multi-GPU or multi-node acceptance evidence.
+
 
 ## Milestone 3 — tokenizer and text pretraining (PLANNED)
 - [ ] Benchmark byte-level BPE and Unigram/SentencePiece alternatives on Hindi/Indic/English/code.
@@ -56,27 +57,36 @@ Acceptance: no unexplained tokenizer corruption; held-out perplexity and downstr
 
 Acceptance: instruction-following and tool-use gains on held-out tests without unacceptable regressions in factuality, safety or multilingual performance.
 
-## Milestone 5 — serving (PLANNED)
-- [ ] vLLM integration for supported model architecture.
-- [ ] KV cache, paged attention, batching, prefix caching and streaming.
-- [ ] Quantized variants with quality/performance comparison.
-- [ ] Load, latency, throughput and memory tests at concurrency levels.
+## Milestone 5 — serving (PARTIAL)
+- [x] Native incremental GQA K/V + recurrent linear-attention cache with full-forward parity test.
+- [x] vLLM OpenAI-compatible server launcher for architectures already supported by vLLM.
+- [x] CPU paged-block allocator reference with prefix reuse/eviction tests.
+- [ ] Register the custom SEETAL architecture with Transformers and vLLM.
+- [ ] GPU paged attention, streaming, continuous batching, quantized variants and production load/latency/memory tests.
 - [ ] API authentication, rate limiting, audit, monitoring and rollback.
 
-## Milestone 6 — MoE and hybrid long context (RESEARCH / PLANNED)
-- [ ] Dense baseline first.
-- [ ] Gated DeltaNet + attention hybrid ablation.
+Acceptance: NOT MET. vLLM runtime and GPU serving were not tested.
+
+## Milestone 6 — MoE and hybrid long context (PARTIAL RESEARCH PROTOTYPES)
+- [x] Small dense/hybrid baseline implementation retained.
+- [x] Causal positive-feature linear-attention + GQA global-attention hybrid prototype.
+- [x] Top-k MoE with router auxiliary loss and expert dispatch correctness tests.
+- [ ] Reproduce/ablate Gated DeltaNet, auxiliary-loss-free balancing and expert-parallel dispatch.
 - [ ] Sparse attention/indexer retrieval-recall ablation.
-- [ ] MoE routing and expert-parallel prototype.
 - [ ] Compare matched active FLOPs, total FLOPs, data, wall-clock and quality.
 - [ ] Retain only changes with measurable, reproducible benefit.
 
-## Milestone 7 — multimodal (PLANNED)
-- [ ] Vision encoder + OCR/grounding benchmarks.
-- [ ] Audio perception/speech tasks.
-- [ ] Video temporal and audio-video synchronization tasks.
-- [ ] Multimodal alignment data rights and consent controls.
+Acceptance: NOT MET. No large-scale quality/performance comparison has been run.
+
+## Milestone 7 — multimodal (PARTIAL UNTRAINED ENCODERS)
+- [x] Image patch encoder, log-mel audio front-end/token encoder and video frame/temporal encoder.
+- [x] TorchCodec 1.x optional media-reader adapter.
+- [ ] Pretrained/finetuned encoders, OCR/grounding, ASR/TTS, audio generation and video understanding.
+- [ ] Audio-video timestamp synchronization and aligned multimodal training.
+- [ ] Multimodal data rights and voice/identity consent controls.
 - [ ] Joint model vs modular expert architecture ablation.
+
+Acceptance: NOT MET. Shape/gradient tests only; no real media benchmark or alignment training.
 
 ## Required release gate
 A model is not `READY` because it trains or generates text. Release only after reproducible benchmark, safety, licensing, inference, model-card and rollback checks.

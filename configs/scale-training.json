@@ -1,0 +1,29 @@
+{
+  "model": {
+    "class": "seetal_llm.torch_model:SEETALForCausalLM",
+    "vocab_size": 32000,
+    "dim": 1024,
+    "layers": 24,
+    "heads": 16,
+    "kv_heads": 4,
+    "hidden": 2736,
+    "global_every": 4,
+    "num_experts": 8,
+    "top_k": 2,
+    "max_seq_len": 4096
+  },
+  "training": {
+    "parallelism": "fsdp2",
+    "precision": "bf16",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.1,
+    "gradient_clip": 1.0,
+    "activation_checkpointing": "not_yet_implemented_in_reference_trainer",
+    "dataset_manifest_required": true,
+    "batch_size": 1,
+    "num_workers": 2,
+    "data_stride": 4096
+  },
+  "warning": "Research template only; not a validated production recipe or hardware sizing guarantee. Reduce dimensions and batch size to fit available memory."
+}

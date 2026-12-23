@@ -37,3 +37,19 @@ These references inform design choices. They do not mean the corresponding capab
 - DataTrove provides modular extraction/filtering/deduplication pipelines.
 - TRL provides SFT, DPO, GRPO, reward and distillation trainers.
 - Benchmarks must be broad and versioned; use multiple metrics, languages and task families.
+
+## v0.4.0 scale-stack references (reviewed 2026-12-23)
+
+- PyTorch FSDP2 `fully_shard`: https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html
+- PyTorch distributed overview: https://docs.pytorch.org/tutorials/distributed.html
+- TorchTitan distributed parallelism (FSDP2, TP, PP, CP, EP): https://github.com/pytorch/torchtitan
+- Qwen3-Next hybrid Gated DeltaNet + gated attention and sparse MoE design: https://qwen.ai/blog?id=4074cca80393150c248e508aa62983f9cb7d27cd
+- DeepSeek-V3 report (DeepSeekMoE, MLA, load balancing, multi-token prediction): https://arxiv.org/abs/2412.19437
+- vLLM optimization and chunked prefill: https://docs.vllm.ai/en/latest/configuration/optimization/
+- vLLM hybrid KV cache manager: https://docs.vllm.ai/en/stable/design/hybrid_kv_cache_manager/
+- TorchCodec 1.0 media layer: https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/
+- TorchCodec VideoDecoder: https://meta-pytorch.org/torchcodec/stable/generated/torchcodec.decoders.VideoDecoder.html
+- TorchCodec AudioDecoder: https://meta-pytorch.org/torchcodec/stable/generated/torchcodec.decoders.AudioDecoder.html
+- Hugging Face multimodal generation overview: https://huggingface.co/docs/transformers/main/tasks/any_to_any
+
+The project implementations are intentionally described as research baselines where they differ from the published systems. Do not infer architectural equivalence from shared terms such as MoE, hybrid attention or KV cache.

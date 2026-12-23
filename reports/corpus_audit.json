@@ -1,0 +1,15 @@
+[
+  {
+    "path": "data/corpus-big.txt",
+    "bytes": 701487,
+    "sha256": "afb06ae9497b57ca0eb2f5f9a4792a24bc3fc28bb3fbb93dcccd0abfdd72e1a6",
+    "characters": 550994,
+    "lines_nonempty": 15181,
+    "unique_nonempty_lines": 13719,
+    "duplicate_line_count": 1462,
+    "duplicate_line_fraction": 0.09630459126539753,
+    "license_status": "UNVERIFIED",
+    "training_approved": false,
+    "warning": "Record source, license, collection date and permitted use before training."
+  }
+]

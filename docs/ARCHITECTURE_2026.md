@@ -21,11 +21,11 @@ The two tracks must have separate model cards, weights, manifests and evaluation
 
 ## 3. Recommended model evolution
 
-### Stage 0 — repository baseline (current v0.3.0)
+### Stage 0 — repository baseline (v0.3.0 retained)
 Small NumPy implementation: RMSNorm + RoPE + SwiGLU + GQA. Retain for education and numerical regression tests.
 
-### Stage 1 — PyTorch dense decoder
-Implement a separate scalable backend with:
+### Stage 1 — PyTorch dense decoder (PARTIAL in v0.4.0)
+A compact trainable PyTorch decoder now exists with RMSNorm, RoPE, GQA global layers, SwiGLU, tied embeddings and an incremental decode cache. A reference trainer supports DDP and root-level FSDP2 with distributed checkpoint save/resume. Continue implementing and validating:
 - Pre-normalized decoder blocks; RMSNorm.
 - RoPE with explicit long-context scaling policy.
 - SwiGLU MLP.
@@ -33,13 +33,14 @@ Implement a separate scalable backend with:
 - Tied/untied embedding decision backed by ablation.
 - Configurable vocab, context, layer count, hidden width and precision.
 - FlashAttention/FlexAttention backend selection with a correctness fallback.
-- KV-cache inference and paged/continuous batching through a serving runtime.
+- Block-wise FSDP2, TP/PP/CP/EP and TorchTitan integration.
 - Activation checkpointing, fused kernels, BF16/FP8 where hardware supports and numerical validation passes.
+- vLLM integration for the custom SEETAL model; the current launcher only serves architectures vLLM already supports.
 
 Do not assume that using a modern component automatically improves quality; run controlled ablations.
 
-### Stage 2 — long-context efficiency
-Prototype hybrid sequence mixing rather than committing prematurely:
+### Stage 2 — long-context efficiency (PARTIAL prototype in v0.4.0)
+The current model alternates causal positive-feature linear attention and GQA global attention, and tests incremental recurrent-state caching. This is not a Gated DeltaNet implementation. Continue prototyping hybrid sequence mixing rather than committing prematurely:
 - Global attention layers preserve exact token retrieval.
 - Gated DeltaNet/other recurrent or linear-attention layers reduce long-sequence cost.
 - Sparse attention/indexing is an experimental option with retrieval-recall tests.
@@ -48,8 +49,8 @@ Prototype hybrid sequence mixing rather than committing prematurely:
 
 Qwen3-Next describes a Gated DeltaNet + gated-attention hybrid and multi-token prediction; Qwen's later architecture report explores hybrid GDN/global attention and sparse attention. These are research directions to reproduce/ablate, not copy-paste guarantees.
 
-### Stage 3 — sparse expert scaling
-After dense training is stable:
+### Stage 3 — sparse expert scaling (PARTIAL prototype in v0.4.0)
+A Python top-k expert layer with auxiliary load-balancing loss exists for correctness tests. It is not fused or expert-parallel. After dense training is stable:
 - Add top-k expert routing, shared expert, capacity factor, router diagnostics and expert-parallel dispatch.
 - Track token balance, expert utilization, overflow/drop rate, router entropy and all-to-all communication.
 - Test load-balancing objectives and auxiliary-loss-free alternatives.
@@ -67,8 +68,8 @@ A separate pipeline:
 
 Never train hidden chain-of-thought indiscriminately. Store concise rationales, verifiable intermediate states or task traces only when lawful, useful and safe.
 
-### Stage 5 — multimodal family
-Do not claim a text-only model is multimodal. Build modality-specific encoders/decoders and train aligned interfaces:
+### Stage 5 — multimodal family (PARTIAL untrained encoders in v0.4.0)
+Image patch, log-mel audio and video-frame/temporal encoders now produce shared-dimension tokens. A modality-ID adapter can fuse them with text embeddings for the decoder, but these encoders are randomly initialized and not aligned or trained. Do not claim this is learned multimodal intelligence. Build modality-specific encoders/decoders and train aligned interfaces:
 - Vision: image encoder, patch/crop handling, high-resolution strategy, OCR and visual grounding.
 - Audio: speech encoder/decoder, ASR, TTS, speaker/turn alignment and audio-text tasks.
 - Video: timestamped frame sampling, temporal encoder, audio-video synchronization and event grounding.

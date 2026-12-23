@@ -1,0 +1,14 @@
+# Select the correct PyTorch wheel for the target hardware first:
+# https://pytorch.org/get-started/locally/
+torch>=2.6
+# Optional media decoding:
+torchcodec>=1.0
+# Optional model/data ecosystem:
+transformers
+datasets
+accelerate
+safetensors
+peft
+trl
+# Install vLLM separately using its current hardware-specific instructions:
+# https://docs.vllm.ai/

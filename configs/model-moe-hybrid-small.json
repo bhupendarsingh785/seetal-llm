@@ -1,0 +1,30 @@
+{
+  "name": "seetal-moe-hybrid-small-research",
+  "status": "EXPERIMENTAL_SHAPE_AND_TRAINING_TEST_TEMPLATE_NOT_A_QUALITY_RECIPE",
+  "model": {
+    "vocab_size": 4096,
+    "dim": 256,
+    "layers": 8,
+    "heads": 8,
+    "kv_heads": 2,
+    "hidden": 704,
+    "global_every": 4,
+    "num_experts": 4,
+    "top_k": 2,
+    "max_seq_len": 1024
+  },
+  "training": {
+    "parallelism": "ddp",
+    "precision": "fp32",
+    "batch_size": 1,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.1,
+    "gradient_clip": 1.0
+  },
+  "notes": [
+    "Small research template only; run hardware memory profiling before increasing dimensions.",
+    "Hybrid linear attention is not Gated DeltaNet.",
+    "MoE is not fused expert parallelism.",
+    "Use a tokenizer whose vocab size exactly matches model.vocab_size."
+  ]
+}

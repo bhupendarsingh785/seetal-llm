@@ -1,0 +1,67 @@
+{
+  "release": "0.4.0",
+  "validated_at": "2026-12-23",
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "numpy": "2.3.5",
+  "device": "CPU only; CUDA unavailable",
+  "unit_integration_tests": {
+    "passed": 66,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "packaging": {
+    "editable_install": "passed with --no-build-isolation --no-deps",
+    "normal_build_isolation": "not verified because environment could not resolve package index"
+  },
+  "distributed_smokes": [
+    {
+      "mode": "DDP",
+      "world_size": 2,
+      "backend": "Gloo",
+      "device": "CPU",
+      "steps": 2,
+      "result": "passed"
+    },
+    {
+      "mode": "FSDP2 fully_shard",
+      "world_size": 2,
+      "backend": "Gloo",
+      "device": "CPU",
+      "steps": 100,
+      "result": "passed; DCP sharded checkpoint emitted"
+    },
+    {
+      "mode": "FSDP2 resume",
+      "world_size": 2,
+      "backend": "Gloo",
+      "device": "CPU",
+      "resume_from_step": 100,
+      "completed_step": 101,
+      "result": "passed"
+    }
+  ],
+  "not_verified": [
+    "CUDA/NCCL",
+    "multi-node networking",
+    "GPU BF16/FP16 throughput and memory",
+    "vLLM runtime and load testing",
+    "TorchCodec media decoding against real files",
+    "large-scale licensed-data training",
+    "production TP/PP/CP/EP",
+    "production multimodal alignment/training"
+  ],
+  "known_architecture_limits": [
+    "Hybrid linear attention is a positive-feature causal linear-attention reference, not Gated DeltaNet.",
+    "MoE is Python top-k dispatch with auxiliary balancing loss, not fused expert-parallel MoE.",
+    "Native model KV cache is dynamic; CPU paged block manager is a reference allocator, not a GPU paged-attention kernel.",
+    "vLLM launcher serves compatible architectures; custom SEETAL model registration is not implemented.",
+    "Image/audio/video encoders and modality fusion are randomly initialized and not trained/aligned."
+  ],
+  "multimodal": [
+    "image/audio/video encoders shape-tested",
+    "modality-ID fusion adapter shape-tested",
+    "decoder inputs_embeds forward/cache path tested",
+    "encoders remain randomly initialized and untrained"
+  ]
+}
