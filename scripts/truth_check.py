@@ -187,7 +187,12 @@ if os.path.exists(_corpus_path):
     TEXT = open(_corpus_path, encoding='utf-8').read()
     CORPUS_AVAILABLE = True
 else:
-    TEXT = ('seetal hindi test corpus ' * 200)
+    # PLACEHOLDER — lamba hona chahiye.
+    # BUG: 200 repeat se tokenizer training fail hoti thi:
+    #   'ValueError: data must contain more than block + 1 tokens'
+    # (CI run 51389422750). BPE ko kaafi text chahiye.
+    TEXT = ('seetal hindi test corpus seekhna galti se jeekhne badh '
+            'hindi varnamala shabd vakya ganit bhautik rasayan ') * 300
     CORPUS_AVAILABLE = False
     print(f'NOTE: {_corpus_path} nahi mila — corpus wale claims SKIP honge')
 # TOKENIZER — model ke saath MATCH karna chahiye.

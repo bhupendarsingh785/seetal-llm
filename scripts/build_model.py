@@ -24,7 +24,9 @@ def main():
     if os.path.exists(corpus):
         text = open(corpus, encoding="utf-8").read()
     else:
-        text = ("seetal hindi test corpus " * 800)
+        # Placeholder — kaafi lamba chahiye BPE training ke liye.
+        text = ('seetal hindi test corpus seekhna galti se jeekhne badh '
+                'hindi varnamala shabd vakya ganit bhautik rasayan ') * 800
     tok = train_tokenizer(text, vocab_size=600)
 
     # TOKENIZER KA TYPE BADALTA HAI — do bug isse hue:
