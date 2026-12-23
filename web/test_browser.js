@@ -100,9 +100,33 @@ function startServer(root) {
       return { argmax: am, first5: Array.from(lg.slice(0, 5)).map(x => +x.toFixed(5)) };
     });
   });
-  const pyRef = JSON.parse(fs.readFileSync(path.join('/tmp', 'py_logits.json'), 'utf8'));
-  check('argmax Python se match', parity.argmax === pyRef.argmax,
-        `browser ${parity.argmax} vs python ${pyRef.argmax}`);
+  // PYTHON REFERENCE — KHUD banao, file se mat padho.
+  //
+  // BUG THA: `/tmp/py_logits.json` se compare karta tha. Woh file purane
+  // model ki thi — model retrain hone ke baad bhi wahi purana reference
+  // use hota tha. Naapa: browser 414 vs python 266 (dono "sahi" par
+  // alag models ke).
+  //
+  // FIX: har run par Python se fresh logits nikaalo.
+  let pyArgmax = null;
+  try {
+    const py = require('child_process').spawnSync('python3', ['-c', `
+import sys, json, numpy as np
+sys.path.insert(0, '${ROOT}')
+from seetal_llm.modern import ModernTransformer
+m = ModernTransformer.load('checkpoints/model.npz')
+lg = m.forward(np.array([[10,20,30,40,50]]))[0,-1,:]
+print(int(np.argmax(lg)))
+`], { encoding: 'utf8', timeout: 120000 });
+    if (py.status === 0) pyArgmax = parseInt(py.stdout.trim(), 10);
+  } catch (e) { /* python nahi chala — niche NOT_TESTED */ }
+
+  if (pyArgmax === null) {
+    check('argmax Python se match', false, 'python reference nahi bana — verify nahi hua');
+  } else {
+    check('argmax Python se match', parity.argmax === pyArgmax,
+          `browser ${parity.argmax} vs python ${pyArgmax}`);
+  }
 
   // ── GENERATE ──
   const gen = await page.evaluate(async () => {

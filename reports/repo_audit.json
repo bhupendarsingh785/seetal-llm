@@ -1,9 +1,9 @@
 {
  "root": "/tmp/sllm",
  "inventory": {
-  "files": 49,
-  "total_bytes": 1937347,
-  "total_lines": 26187,
+  "files": 50,
+  "total_bytes": 1939953,
+  "total_lines": 26287,
   "list": [
    {
     "file": "README.md",
@@ -108,6 +108,12 @@
     "sha256": "8944d849e181075c"
    },
    {
+    "file": "docs/TRUTH_CHECK.md",
+    "bytes": 2491,
+    "lines": 94,
+    "sha256": "9d14a590dbb6b2bb"
+   },
+   {
     "file": "docs/ZIP_TRUNCATION_FINDING.md",
     "bytes": 3519,
     "lines": 123,
@@ -133,15 +139,15 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 10569,
-    "lines": 547,
-    "sha256": "7a49c51d957238f2"
+    "bytes": 10684,
+    "lines": 553,
+    "sha256": "7d2001b7e1023fee"
    },
    {
     "file": "reports/truth_check.json",
     "bytes": 1533,
     "lines": 86,
-    "sha256": "1779b6f4f1c4103b"
+    "sha256": "13d39eb9f2a29b95"
    },
    {
     "file": "reports/v0.4.0_validation.json",
