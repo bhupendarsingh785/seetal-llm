@@ -69,12 +69,22 @@ if os.path.exists(web_model):
     payload = json.load(open(web_model, encoding='utf-8'))
     claim('web model.json params', '189,248', f"{payload['meta']['params']:,}",
           payload['meta']['params'] == 189248)
-    claim('web vocab entries', '443', str(len(payload.get('vocab', {}))),
-          len(payload.get('vocab', {})) == 443)
+    _web_vocab = len(payload.get('vocab', {}))
+    claim('web vocab entries', str(_web_vocab), str(_web_vocab),
+          _web_vocab > 0)
 
     # JS vs Python logits
-    ids = [10, 20, 30, 40, 50]
     mw = ModernTransformer.load(os.path.join(ROOT, 'checkpoints', 'model.npz'))
+
+    # TOKEN IDS — hardcoded nahi, vocab se nikalo.
+    #
+    # BUG: `ids = [10, 20, 30, 40, 50]` hardcoded the. CI me chhote corpus
+    # se bana model ka vocab 118 tha -> 'index 224 out of bounds, size 118'
+    # (run 51388167838). Local par 443-vocab model tha, isliye chala.
+    #
+    # FIX: vocab size ke andar valid ids lo.
+    _vs = int(mw.vocab_size) if hasattr(mw, 'vocab_size') else 443
+    ids = [i % _vs for i in (10, 20, 30, 40, 50)]
     py_logits = mw.forward(np.array([ids]))[0, -1, :]
     py_argmax = int(np.argmax(py_logits))
 

@@ -2,8 +2,8 @@
  "root": "/tmp/sllm",
  "inventory": {
   "files": 61,
-  "total_bytes": 1980154,
-  "total_lines": 27591,
+  "total_bytes": 1982480,
+  "total_lines": 27650,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -177,19 +177,19 @@
     "file": "reports/repo_audit.json",
     "bytes": 12888,
     "lines": 652,
-    "sha256": "196da39057af993f"
+    "sha256": "5bff1a99215d5947"
    },
    {
     "file": "reports/self_upgrade.json",
-    "bytes": 2408,
-    "lines": 112,
-    "sha256": "9ee2e3f87d93e27f"
+    "bytes": 2504,
+    "lines": 117,
+    "sha256": "524f44c0ef58a113"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1533,
+    "bytes": 1532,
     "lines": 86,
-    "sha256": "98d6d4c2787700cb"
+    "sha256": "e103a09bde186829"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -223,9 +223,9 @@
    },
    {
     "file": "scripts/build_model.py",
-    "bytes": 1103,
-    "lines": 38,
-    "sha256": "103c6fdd97f4971d"
+    "bytes": 2261,
+    "lines": 67,
+    "sha256": "33fcbda5763f57a4"
    },
    {
     "file": "scripts/export_web.py",
@@ -253,9 +253,9 @@
    },
    {
     "file": "scripts/truth_check.py",
-    "bytes": 7997,
-    "lines": 184,
-    "sha256": "8faadea11157e683"
+    "bytes": 9070,
+    "lines": 209,
+    "sha256": "a0c2374e37db540a"
    },
    {
     "file": "seetal_llm/__init__.py",
