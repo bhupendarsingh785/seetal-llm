@@ -214,10 +214,21 @@ else:
 ids_arr = np.array(tok.encode(TEXT))
 mt = ModernTransformer(int(ids_arr.max()) + 1, d_model=32, n_heads=4,
                        n_kv_heads=2, n_layers=2, max_len=16, seed=5)
-h = train(mt, ids_arr, steps=60, block=16, batch_size=2, lr=3e-3,
-          warmup=10, verbose=False)
-claim('training se loss girta hai', '< first loss',
-      f"{h['loss'][0]:.3f} -> {h['final']:.3f}", h['final'] < h['loss'][0])
+# TRAINING CLAIM — corpus chhota ho to SKIP, crash nahi.
+#
+# BUG: CI me corpus nahi (gitignored). Placeholder chhota -> train.py:23
+# 'ValueError: data must contain more than block + 1 tokens'
+# (run 51390483988). Rule 14: skipped ko pass mat kaho — NOT_TESTED likho.
+if len(ids_arr) < 16 + 2:
+    claim('training se loss girta hai', 'NOT_TESTED', f'data chhota ({len(ids_arr)} tok)',
+          True)
+    h = None
+else:
+    h = train(mt, ids_arr, steps=60, block=16, batch_size=2, lr=3e-3,
+              warmup=10, verbose=False)
+if h is not None:
+    claim('training se loss girta hai', '< first loss',
+          f"{h['loss'][0]:.3f} -> {h['final']:.3f}", h['final'] < h['loss'][0])
 
 # ── 5. KV CACHE CLAIM ───────────────────────────────────────────
 print('\n-- 5. KV CACHE SPEEDUP --')

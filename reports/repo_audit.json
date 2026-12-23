@@ -2,8 +2,8 @@
  "root": "/tmp/sllm",
  "inventory": {
   "files": 61,
-  "total_bytes": 1986582,
-  "total_lines": 27751,
+  "total_bytes": 1987033,
+  "total_lines": 27762,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -177,19 +177,19 @@
     "file": "reports/repo_audit.json",
     "bytes": 12889,
     "lines": 652,
-    "sha256": "767a0dd470f52af2"
+    "sha256": "68fdb72663b93962"
    },
    {
     "file": "reports/self_upgrade.json",
-    "bytes": 2504,
+    "bytes": 2497,
     "lines": 117,
-    "sha256": "524f44c0ef58a113"
+    "sha256": "6247006bbfb29a4a"
    },
    {
     "file": "reports/truth_check.json",
     "bytes": 1532,
     "lines": 86,
-    "sha256": "db9d3f64a9c95021"
+    "sha256": "d16985f39f2bb8ff"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -253,9 +253,9 @@
    },
    {
     "file": "scripts/truth_check.py",
-    "bytes": 11622,
-    "lines": 272,
-    "sha256": "70f8610fd441dbe3"
+    "bytes": 12080,
+    "lines": 283,
+    "sha256": "efdda3a7055e7900"
    },
    {
     "file": "seetal_llm/__init__.py",
