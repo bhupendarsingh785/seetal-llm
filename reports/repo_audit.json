@@ -1,0 +1,497 @@
+{
+ "root": "/tmp/sllm",
+ "inventory": {
+  "files": 44,
+  "total_bytes": 901112,
+  "total_lines": 25605,
+  "list": [
+   {
+    "file": "README.md",
+    "bytes": 3950,
+    "lines": 78,
+    "sha256": "c8953a30f53bbb6e"
+   },
+   {
+    "file": "configs/model-moe-hybrid-small.json",
+    "bytes": 803,
+    "lines": 31,
+    "sha256": "729e9cf2d8128af4"
+   },
+   {
+    "file": "configs/model-small.json",
+    "bytes": 532,
+    "lines": 20,
+    "sha256": "fe0496ef32d9b357"
+   },
+   {
+    "file": "configs/scale-training.json",
+    "bytes": 803,
+    "lines": 30,
+    "sha256": "bcc29f6aa4b08a48"
+   },
+   {
+    "file": "configs/serving-vllm.json",
+    "bytes": 379,
+    "lines": 12,
+    "sha256": "da0e8c84977ceae8"
+   },
+   {
+    "file": "configs/training-scale-template.json",
+    "bytes": 886,
+    "lines": 33,
+    "sha256": "b426b05e0c2456ea"
+   },
+   {
+    "file": "data/corpus-big.txt",
+    "bytes": 701487,
+    "lines": 20393,
+    "sha256": "afb06ae9497b57ca"
+   },
+   {
+    "file": "data/corpus.txt",
+    "bytes": 3366,
+    "lines": 26,
+    "sha256": "86451136f60fb9cf"
+   },
+   {
+    "file": "docs/ARCHITECTURE_2026.md",
+    "bytes": 8467,
+    "lines": 126,
+    "sha256": "3dfb58bdb7b540cd"
+   },
+   {
+    "file": "docs/COMPUTE_REALITY.md",
+    "bytes": 2522,
+    "lines": 53,
+    "sha256": "4e98edfe55809137"
+   },
+   {
+    "file": "docs/DATA_GOVERNANCE.md",
+    "bytes": 3462,
+    "lines": 76,
+    "sha256": "b66f37ba55a417d7"
+   },
+   {
+    "file": "docs/EVALUATION_AND_RELEASE_GATES.md",
+    "bytes": 2882,
+    "lines": 67,
+    "sha256": "48b3e0b1a70902c7"
+   },
+   {
+    "file": "docs/LLM_FUNCTIONS_PROPOSED.md",
+    "bytes": 4301,
+    "lines": 123,
+    "sha256": "0e3c5f6ae4776d60"
+   },
+   {
+    "file": "docs/MASTER_SPECIFICATION.md",
+    "bytes": 7120,
+    "lines": 257,
+    "sha256": "aaf5360ccb51ee47"
+   },
+   {
+    "file": "docs/RESEARCH_REFERENCES.md",
+    "bytes": 3916,
+    "lines": 56,
+    "sha256": "f7629b973c426ffd"
+   },
+   {
+    "file": "docs/ROADMAP_2026.md",
+    "bytes": 5929,
+    "lines": 93,
+    "sha256": "7993024cf4293242"
+   },
+   {
+    "file": "docs/SCALE_STACK_V0.4.md",
+    "bytes": 8748,
+    "lines": 130,
+    "sha256": "8944d849e181075c"
+   },
+   {
+    "file": "docs/ZIP_TRUNCATION_FINDING.md",
+    "bytes": 3519,
+    "lines": 123,
+    "sha256": "dccdcbd93df90b59"
+   },
+   {
+    "file": "pyproject.toml",
+    "bytes": 577,
+    "lines": 21,
+    "sha256": "f018dd2390d6ca6d"
+   },
+   {
+    "file": "reports/corpus_audit.json",
+    "bytes": 486,
+    "lines": 15,
+    "sha256": "369a66772fd65fa1"
+   },
+   {
+    "file": "reports/corpus_audit_initial.json",
+    "bytes": 937,
+    "lines": 28,
+    "sha256": "5ebd4b55ac5cbcd3"
+   },
+   {
+    "file": "reports/repo_audit.json",
+    "bytes": 9857,
+    "lines": 516,
+    "sha256": "4867dc9e623058bd"
+   },
+   {
+    "file": "reports/v0.4.0_validation.json",
+    "bytes": 2185,
+    "lines": 68,
+    "sha256": "bb703efca118e74a"
+   },
+   {
+    "file": "requirements-research.txt",
+    "bytes": 381,
+    "lines": 13,
+    "sha256": "15d6352c2e00b8ef"
+   },
+   {
+    "file": "requirements-scale.txt",
+    "bytes": 350,
+    "lines": 15,
+    "sha256": "1001a320274c3688"
+   },
+   {
+    "file": "scripts/audit_corpus.py",
+    "bytes": 822,
+    "lines": 27,
+    "sha256": "bbd63d86312202e4"
+   },
+   {
+    "file": "scripts/audit_repo.py",
+    "bytes": 14886,
+    "lines": 346,
+    "sha256": "bbf972df1a3f7d09"
+   },
+   {
+    "file": "seetal_llm/__init__.py",
+    "bytes": 98,
+    "lines": 3,
+    "sha256": "cdbe846a252fdaeb"
+   },
+   {
+    "file": "seetal_llm/checkpoint.py",
+    "bytes": 3377,
+    "lines": 93,
+    "sha256": "d216321e50ad6280"
+   },
+   {
+    "file": "seetal_llm/cli.py",
+    "bytes": 4736,
+    "lines": 145,
+    "sha256": "334c7db2290c950d"
+   },
+   {
+    "file": "seetal_llm/data.py",
+    "bytes": 3512,
+    "lines": 91,
+    "sha256": "56441fb1aac8990e"
+   },
+   {
+    "file": "seetal_llm/evaluate.py",
+    "bytes": 1626,
+    "lines": 46,
+    "sha256": "2fabb107caeb6205"
+   },
+   {
+    "file": "seetal_llm/generate.py",
+    "bytes": 1840,
+    "lines": 71,
+    "sha256": "20517f0aecc4357c"
+   },
+   {
+    "file": "seetal_llm/kvcache.py",
+    "bytes": 6405,
+    "lines": 202,
+    "sha256": "34ed7e17c34361ce"
+   },
+   {
+    "file": "seetal_llm/model.py",
+    "bytes": 11449,
+    "lines": 277,
+    "sha256": "d6fa4aba7dea0848"
+   },
+   {
+    "file": "seetal_llm/modern.py",
+    "bytes": 11014,
+    "lines": 271,
+    "sha256": "09683eff50d87eef"
+   },
+   {
+    "file": "seetal_llm/nn.py",
+    "bytes": 4568,
+    "lines": 136,
+    "sha256": "085d82157c20c4a7"
+   },
+   {
+    "file": "seetal_llm/optim.py",
+    "bytes": 4348,
+    "lines": 141,
+    "sha256": "1b4a93dc1c61a5a3"
+   },
+   {
+    "file": "seetal_llm/tokenizer.py",
+    "bytes": 5541,
+    "lines": 197,
+    "sha256": "f8b39cd47bd59096"
+   },
+   {
+    "file": "seetal_llm/train.py",
+    "bytes": 3227,
+    "lines": 102,
+    "sha256": "4206a57192df25b5"
+   },
+   {
+    "file": "tests/test_cli.py",
+    "bytes": 6417,
+    "lines": 165,
+    "sha256": "3669593eba452194"
+   },
+   {
+    "file": "tests/test_llm.py",
+    "bytes": 20045,
+    "lines": 495,
+    "sha256": "3b0803d978388de3"
+   },
+   {
+    "file": "tests/test_optim.py",
+    "bytes": 5717,
+    "lines": 149,
+    "sha256": "9ae47d7bfcf5c2ee"
+   },
+   {
+    "file": "tests/test_scale_stack.py",
+    "bytes": 13639,
+    "lines": 245,
+    "sha256": "70c6a6c3e9ca45bd"
+   }
+  ]
+ },
+ "dependencies": {
+  "stdlib": {
+   "argparse": [
+    "scripts/audit_corpus.py",
+    "seetal_llm/cli.py"
+   ],
+   "collections": [
+    "scripts/audit_repo.py",
+    "seetal_llm/data.py",
+    "seetal_llm/tokenizer.py"
+   ],
+   "hashlib": [
+    "scripts/audit_repo.py",
+    "seetal_llm/data.py"
+   ],
+   "importlib": [
+    "tests/test_scale_stack.py"
+   ],
+   "json": [
+    "scripts/audit_corpus.py",
+    "scripts/audit_repo.py",
+    "seetal_llm/checkpoint.py",
+    "seetal_llm/data.py",
+    "seetal_llm/tokenizer.py",
+    "tests/test_llm.py",
+    "tests/test_scale_stack.py"
+   ],
+   "math": [
+    "seetal_llm/evaluate.py"
+   ],
+   "os": [
+    "scripts/audit_repo.py",
+    "seetal_llm/cli.py",
+    "seetal_llm/tokenizer.py",
+    "tests/test_cli.py",
+    "tests/test_llm.py",
+    "tests/test_optim.py",
+    "tests/test_scale_stack.py"
+   ],
+   "pathlib": [
+    "scripts/audit_corpus.py",
+    "seetal_llm/checkpoint.py",
+    "seetal_llm/data.py"
+   ],
+   "re": [
+    "scripts/audit_repo.py",
+    "seetal_llm/tokenizer.py"
+   ],
+   "subprocess": [
+    "tests/test_cli.py"
+   ],
+   "sys": [
+    "scripts/audit_corpus.py",
+    "scripts/audit_repo.py",
+    "seetal_llm/cli.py",
+    "tests/test_cli.py",
+    "tests/test_llm.py",
+    "tests/test_optim.py"
+   ],
+   "tempfile": [
+    "tests/test_cli.py",
+    "tests/test_llm.py",
+    "tests/test_scale_stack.py"
+   ],
+   "time": [
+    "seetal_llm/cli.py"
+   ],
+   "unittest": [
+    "tests/test_cli.py",
+    "tests/test_llm.py",
+    "tests/test_optim.py",
+    "tests/test_scale_stack.py"
+   ]
+  },
+  "internal": {
+   "seetal_llm": [
+    "scripts/audit_corpus.py",
+    "tests/test_cli.py",
+    "tests/test_llm.py",
+    "tests/test_optim.py",
+    "tests/test_scale_stack.py"
+   ]
+  },
+  "external": {
+   "__future__": [
+    "seetal_llm/checkpoint.py",
+    "seetal_llm/data.py",
+    "seetal_llm/evaluate.py"
+   ],
+   "ast": [
+    "scripts/audit_repo.py"
+   ],
+   "numpy": [
+    "seetal_llm/checkpoint.py",
+    "seetal_llm/cli.py",
+    "seetal_llm/evaluate.py",
+    "seetal_llm/generate.py",
+    "seetal_llm/kvcache.py",
+    "seetal_llm/model.py",
+    "seetal_llm/modern.py",
+    "seetal_llm/nn.py",
+    "seetal_llm/optim.py",
+    "seetal_llm/train.py",
+    "tests/test_cli.py",
+    "tests/test_llm.py",
+    "tests/test_optim.py",
+    "tests/test_scale_stack.py"
+   ],
+   "tokenizers": [
+    "seetal_llm/tokenizer.py"
+   ]
+  },
+  "prohibited": {
+   "torch": [
+    "tests/test_scale_stack.py"
+   ]
+  }
+ },
+ "symbols": {
+  "functions": 62,
+  "classes": 30,
+  "functions_without_doc": 31,
+  "longest": [
+   {
+    "file": "scripts/audit_repo.py",
+    "name": "main",
+    "line": 263,
+    "args": 0,
+    "doc": false,
+    "lines": 79
+   },
+   {
+    "file": "seetal_llm/kvcache.py",
+    "name": "forward_cached",
+    "line": 67,
+    "args": 3,
+    "doc": true,
+    "lines": 67
+   },
+   {
+    "file": "seetal_llm/optim.py",
+    "name": "train_with_val",
+    "line": 74,
+    "args": 12,
+    "doc": true,
+    "lines": 67
+   },
+   {
+    "file": "seetal_llm/kvcache.py",
+    "name": "generate_cached",
+    "line": 137,
+    "args": 9,
+    "doc": true,
+    "lines": 65
+   },
+   {
+    "file": "seetal_llm/generate.py",
+    "name": "generate",
+    "line": 19,
+    "args": 8,
+    "doc": true,
+    "lines": 52
+   }
+  ]
+ },
+ "incomplete": [],
+ "duplicates": [
+  {
+   "name": "main",
+   "count": 3,
+   "places": [
+    "scripts/audit_corpus.py:12",
+    "scripts/audit_repo.py:263",
+    "seetal_llm/cli.py:109"
+   ]
+  },
+  {
+   "name": "loss",
+   "count": 2,
+   "places": [
+    "tests/test_llm.py:86",
+    "tests/test_llm.py:306"
+   ]
+  }
+ ],
+ "security": [],
+ "test_coverage": {
+  "modules": [
+   "checkpoint",
+   "cli",
+   "data",
+   "evaluate",
+   "generate",
+   "kvcache",
+   "model",
+   "modern",
+   "nn",
+   "optim",
+   "tokenizer",
+   "train"
+  ],
+  "tested": [
+   "checkpoint",
+   "cli",
+   "data",
+   "distributed",
+   "evaluate",
+   "generate",
+   "hybrid_attention",
+   "kvcache",
+   "model",
+   "modern",
+   "moe",
+   "multimodal",
+   "nn",
+   "optim",
+   "serving",
+   "tokenizer",
+   "torch_model",
+   "train"
+  ],
+  "untested": []
+ }
+}

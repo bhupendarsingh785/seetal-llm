@@ -27,6 +27,9 @@ gradient kahan se aata hai, kyun blow up hota hai.
 """
 import numpy as np
 
+# SHARED PRIMITIVES — ek jagah (nn.py). Audit ne duplicate pakda tha.
+from .nn import (gelu, gelu_grad, layernorm, layernorm_back, softmax, causal_mask)
+
 
 # ── INIT ─────────────────────────────────────────────────────────
 def he_init(shape, fan_in, rng):
@@ -40,51 +43,10 @@ def xavier_init(shape, fan_in, fan_out, rng):
 
 
 # ── LAYERS ───────────────────────────────────────────────────────
-def gelu(x):
-    """GELU — transformer ka default."""
-    return 0.5 * x * (1.0 + np.tanh(0.7978845608 * (x + 0.044715 * x ** 3)))
 
 
-def gelu_grad(x):
-    t = np.tanh(0.7978845608 * (x + 0.044715 * x ** 3))
-    return 0.5 * (1.0 + t) + 0.5 * x * (1.0 - t ** 2) * 0.7978845608 * (1.0 + 3 * 0.044715 * x ** 2)
 
 
-def layernorm(x, g, b, eps=1e-5):
-    """LayerNorm — per-token normalize."""
-    mu = x.mean(-1, keepdims=True)
-    var = x.var(-1, keepdims=True)
-    inv = 1.0 / np.sqrt(var + eps)
-    xhat = (x - mu) * inv
-    return xhat * g + b, (xhat, inv, g)
-
-
-def layernorm_back(dy, cache):
-    xhat, inv, g = cache
-    # dg, db
-    axes = tuple(range(dy.ndim - 1))
-    dg = (dy * xhat).sum(axes)
-    db = dy.sum(axes)
-    # dx
-    dxhat = dy * g
-    N = xhat.shape[-1]
-    dx = (inv / N) * (
-        N * dxhat
-        - dxhat.sum(-1, keepdims=True)
-        - xhat * (dxhat * xhat).sum(-1, keepdims=True)
-    )
-    return dx, dg, db
-
-
-def softmax(x, axis=-1):
-    m = x.max(axis=axis, keepdims=True)
-    e = np.exp(x - m)
-    return e / e.sum(axis=axis, keepdims=True)
-
-
-def causal_mask(T):
-    """(T, T) mask — future dekha nahi ja sakta."""
-    return np.triu(np.ones((T, T), dtype=bool), k=1)
 
 
 # ── MODEL ────────────────────────────────────────────────────────

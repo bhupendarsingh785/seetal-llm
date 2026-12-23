@@ -33,76 +33,21 @@ Do parallel projection, ek sigmoid-gate. GELU MLP se ~1-2% behtar.
 """
 import numpy as np
 
+# SHARED PRIMITIVES — ek jagah (nn.py). Audit ne duplicate pakda tha.
+from .nn import (rmsnorm, rmsnorm_back, swish, swish_grad, rope_tables,
+                 apply_rope, apply_rope_back, softmax, causal_mask)
+
 
 # ── RMSNorm ──────────────────────────────────────────────────────
-def rmsnorm(x, g, eps=1e-6):
-    """RMSNorm — mean nahi nikalte, sirf RMS se divide."""
-    rms = np.sqrt((x * x).mean(-1, keepdims=True) + eps)
-    xhat = x / rms
-    return xhat * g, (xhat, rms, g)
-
-
-def rmsnorm_back(dy, cache):
-    xhat, rms, g = cache
-    axes = tuple(range(dy.ndim - 1))
-    dg = (dy * xhat).sum(axes)
-    dxhat = dy * g
-    N = xhat.shape[-1]
-    # dx = (1/rms) * (dxhat - xhat * mean(dxhat*xhat))
-    dx = (dxhat - xhat * (dxhat * xhat).mean(-1, keepdims=True)) / rms
-    return dx, dg
 
 
 # ── SwiGLU ───────────────────────────────────────────────────────
-def swish(x):
-    return x / (1.0 + np.exp(-np.clip(x, -30, 30)))
-
-
-def swish_grad(x):
-    s = 1.0 / (1.0 + np.exp(-np.clip(x, -30, 30)))
-    return s * (1.0 + x * (1.0 - s))
 
 
 # ── RoPE ─────────────────────────────────────────────────────────
-def rope_tables(T, d_head, base=10000.0):
-    """cos/sin tables — (T, d_head/2)."""
-    half = d_head // 2
-    theta = base ** (-np.arange(half, dtype=np.float32) / half)
-    pos = np.arange(T, dtype=np.float32)[:, None]
-    ang = pos * theta[None, :]
-    return np.cos(ang).astype(np.float32), np.sin(ang).astype(np.float32)
 
 
-def apply_rope(x, cos, sin):
-    """x: (B, nh, T, dh) — rotate pairs."""
-    T = x.shape[2]
-    half = x.shape[-1] // 2
-    x1, x2 = x[..., :half], x[..., half:]
-    c, s = cos[:T][None, None, :, :], sin[:T][None, None, :, :]
-    out1 = x1 * c - x2 * s
-    out2 = x1 * s + x2 * c
-    return np.concatenate([out1, out2], axis=-1)
 
-
-def apply_rope_back(dy, cos, sin):
-    """RoPE ka backward — transpose rotation."""
-    T = dy.shape[2]
-    half = dy.shape[-1] // 2
-    dy1, dy2 = dy[..., :half], dy[..., half:]
-    c, s = cos[:T][None, None, :, :], sin[:T][None, None, :, :]
-    out1 = dy1 * c + dy2 * s
-    out2 = -dy1 * s + dy2 * c
-    return np.concatenate([out1, out2], axis=-1)
-
-
-def softmax(x, axis=-1):
-    m = x.max(axis=axis, keepdims=True)
-    e = np.exp(x - m)
-    return e / e.sum(axis=axis, keepdims=True)
-
-
-def causal_mask(T):
-    return np.triu(np.ones((T, T), dtype=bool), k=1)
 
 
 def xavier(shape, fi, fo, rng):

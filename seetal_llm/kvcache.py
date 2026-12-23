@@ -35,7 +35,7 @@ Query hamesha naya, K/V cache se.
 """
 import numpy as np
 
-from .modern import (rmsnorm, swish, rope_tables, apply_rope, softmax)
+from .nn import rmsnorm, swish, softmax, apply_rope_at
 
 
 class KVCache:
@@ -132,15 +132,6 @@ def forward_cached(model, idx, cache):
     cache.pos = end
     return logits
 
-
-def apply_rope_at(x, cos, sin, offset):
-    """RoPE — position offset ke saath (cache ke liye zaroori)."""
-    T = x.shape[2]
-    half = x.shape[-1] // 2
-    x1, x2 = x[..., :half], x[..., half:]
-    c = cos[offset:offset + T][None, None, :, :]
-    s = sin[offset:offset + T][None, None, :, :]
-    return np.concatenate([x1 * c - x2 * s, x1 * s + x2 * c], axis=-1)
 
 
 def generate_cached(model, tokenizer, prompt, max_new=40, temperature=0.9,
