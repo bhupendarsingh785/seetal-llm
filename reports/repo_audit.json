@@ -1,10 +1,16 @@
 {
  "root": "/tmp/sllm",
  "inventory": {
-  "files": 57,
-  "total_bytes": 1963962,
-  "total_lines": 27044,
+  "files": 61,
+  "total_bytes": 1980154,
+  "total_lines": 27591,
   "list": [
+   {
+    "file": ".github/workflows/self-upgrade.yml",
+    "bytes": 2318,
+    "lines": 91,
+    "sha256": "90eb393bdf5c5fbd"
+   },
    {
     "file": "DATA-RULE.md",
     "bytes": 2873,
@@ -169,15 +175,21 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 11873,
-    "lines": 607,
-    "sha256": "583ea850e595030e"
+    "bytes": 12888,
+    "lines": 652,
+    "sha256": "196da39057af993f"
+   },
+   {
+    "file": "reports/self_upgrade.json",
+    "bytes": 2408,
+    "lines": 112,
+    "sha256": "9ee2e3f87d93e27f"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1534,
+    "bytes": 1533,
     "lines": 86,
-    "sha256": "7eb7a7ebba07ce56"
+    "sha256": "98d6d4c2787700cb"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -205,9 +217,15 @@
    },
    {
     "file": "scripts/audit_repo.py",
-    "bytes": 16252,
-    "lines": 369,
-    "sha256": "8e8ab1eb450a80d1"
+    "bytes": 16783,
+    "lines": 377,
+    "sha256": "eea09dd8edcc9f0e"
+   },
+   {
+    "file": "scripts/build_model.py",
+    "bytes": 1103,
+    "lines": 38,
+    "sha256": "103c6fdd97f4971d"
    },
    {
     "file": "scripts/export_web.py",
@@ -226,6 +244,12 @@
     "bytes": 7013,
     "lines": 182,
     "sha256": "b3008ea0f9710d80"
+   },
+   {
+    "file": "scripts/self_upgrade.py",
+    "bytes": 8818,
+    "lines": 253,
+    "sha256": "94a057eca7865928"
    },
    {
     "file": "scripts/truth_check.py",
@@ -377,6 +401,7 @@
     "scripts/export_web.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
+    "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
@@ -389,9 +414,11 @@
    ],
    "os": [
     "scripts/audit_repo.py",
+    "scripts/build_model.py",
     "scripts/export_web.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
+    "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "seetal_llm/tokenizer.py",
@@ -409,21 +436,25 @@
     "scripts/audit_repo.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
+    "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "seetal_llm/tokenizer.py"
    ],
    "subprocess": [
     "scripts/history_scan.py",
     "scripts/leak_check.py",
+    "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "tests/test_cli.py"
    ],
    "sys": [
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
+    "scripts/build_model.py",
     "scripts/export_web.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
+    "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "tests/test_cli.py",
@@ -436,6 +467,7 @@
     "tests/test_scale_stack.py"
    ],
    "time": [
+    "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py"
    ],
@@ -449,6 +481,7 @@
   "internal": {
    "seetal_llm": [
     "scripts/audit_corpus.py",
+    "scripts/build_model.py",
     "scripts/export_web.py",
     "scripts/truth_check.py",
     "tests/test_cli.py",
@@ -459,6 +492,7 @@
   },
   "external": {
    "__future__": [
+    "scripts/self_upgrade.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
     "seetal_llm/evaluate.py"
@@ -467,6 +501,7 @@
     "scripts/audit_repo.py"
    ],
    "numpy": [
+    "scripts/build_model.py",
     "scripts/export_web.py",
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
@@ -497,9 +532,9 @@
   }
  },
  "symbols": {
-  "functions": 73,
+  "functions": 79,
   "classes": 30,
-  "functions_without_doc": 40,
+  "functions_without_doc": 43,
   "longest": [
    {
     "file": "scripts/export_web.py",
@@ -512,10 +547,18 @@
    {
     "file": "scripts/audit_repo.py",
     "name": "main",
-    "line": 286,
+    "line": 294,
     "args": 0,
     "doc": false,
     "lines": 79
+   },
+   {
+    "file": "scripts/self_upgrade.py",
+    "name": "main",
+    "line": 175,
+    "args": 0,
+    "doc": false,
+    "lines": 71
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -532,14 +575,6 @@
     "args": 12,
     "doc": true,
     "lines": 67
-   },
-   {
-    "file": "seetal_llm/kvcache.py",
-    "name": "generate_cached",
-    "line": 137,
-    "args": 9,
-    "doc": true,
-    "lines": 65
    }
   ]
  },
@@ -547,14 +582,24 @@
  "duplicates": [
   {
    "name": "main",
-   "count": 6,
+   "count": 8,
    "places": [
     "scripts/audit_corpus.py:12",
-    "scripts/audit_repo.py:286",
+    "scripts/audit_repo.py:294",
+    "scripts/build_model.py:13",
     "scripts/export_web.py:124",
     "scripts/history_scan.py:99",
     "scripts/leak_check.py:144",
+    "scripts/self_upgrade.py:175",
     "seetal_llm/cli.py:115"
+   ]
+  },
+  {
+   "name": "sh",
+   "count": 2,
+   "places": [
+    "scripts/history_scan.py:44",
+    "scripts/self_upgrade.py:60"
    ]
   },
   {

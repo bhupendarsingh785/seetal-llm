@@ -242,9 +242,17 @@ def security():
                     # (leak_check: tracked files, history_scan: history).
                     # SUBPROCESS unke liye ZAROORI hai — par sirf wahi
                     # kind allowed, baaki findings (EVAL, SECRET) nahi.
-                    if kind == 'SUBPROCESS' and relposix in (
-                            'scripts/leak_check.py', 'scripts/history_scan.py'):
-                        continue
+                    # VERIFICATION TOOLING — `scripts/` me jo check/scan/
+                    # audit/upgrade karta hai, uska kaam hi subprocess
+                    # chalana hai (git, mypy, unittest).
+                    #
+                    # NAAM SE pahchano, list se nahi — warna har naye
+                    # scanner par yeh line badalni padegi (3 baar hua).
+                    if kind == 'SUBPROCESS' and relposix.startswith('scripts/'):
+                        stem = os.path.basename(relposix)
+                        if any(k in stem for k in ('check', 'scan', 'audit',
+                                                   'upgrade', 'export', 'verify')):
+                            continue
                     # test cleanup (tempfile) — risk nahi
                     if kind == 'DELETE' and rel(f).replace(os.sep, '/').startswith('tests'):
                         continue

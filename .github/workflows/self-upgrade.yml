@@ -1,0 +1,90 @@
+name: self-upgrade
+
+# Arjun: "Automation to lagaya hi nahin — self upgrading, aur bhi bahut
+# kuchh, deep research deep learning deep think ke saath."
+#
+# Roz chalta hai:
+#   1. NAAPO    — tests, truth, audit, leak, history
+#   2. DHOONDHO — kamzori (untested, stale, missing)
+#   3. SUDHARO  — SIRF safe fixes (behaviour nahi badalte)
+#   4. NAAPO    — farak naapo
+#   5. LIKHO    — report commit karo
+#
+# KYA NAHI KARTA: test delete, weights badalna, force-push, reset --hard.
+# Shak ho to SKIP — report me likhta hai.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run (kuch likho nahi)'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'seetal_llm/**'
+      - 'scripts/**'
+      - 'tests/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: self-upgrade
+  cancel-in-progress: false
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --quiet --upgrade pip
+          pip install --quiet numpy tokenizers mypy pyflakes
+
+      - name: Build model if missing
+        run: python3 scripts/build_model.py
+
+      - name: Self upgrade (dry)
+        if: ${{ inputs.dry == true }}
+        run: python3 scripts/self_upgrade.py --dry
+
+      - name: Self upgrade
+        if: ${{ inputs.dry != true }}
+        run: python3 scripts/self_upgrade.py
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: self-upgrade-report
+          path: reports/self_upgrade.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit report
+        if: ${{ inputs.dry != true }}
+        run: |
+          git config user.name "Seetal Self-Upgrade"
+          git config user.email "seetal@users.noreply.github.com"
+          git add reports/ 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "kuch nahi badla"
+          else
+            git commit -m "self-upgrade report"
+            git push
+          fi
