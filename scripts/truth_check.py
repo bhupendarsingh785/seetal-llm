@@ -84,8 +84,7 @@ if os.path.exists(web_model):
     for _tp in _tok_paths:
         if os.path.exists(_tp):
             try:
-                from seetal_llm.tokenizer import HFTokenizer
-                _tok = HFTokenizer.load(_tp)
+                _tok = _load_tokenizer(_tp)
                 print(f'NOTE: tokenizer {_tp} se load hua')
                 break
             except Exception as _e:
@@ -148,6 +147,33 @@ print('\n-- 4. TRAINING REDUCES LOSS --')
 from seetal_llm.train import train
 from seetal_llm.tokenizer import train_tokenizer, HFTokenizer
 
+try:
+    from seetal_llm.tokenizer import ScratchBPE
+except ImportError:
+    ScratchBPE = None
+
+
+def _load_tokenizer(path):
+    """Tokenizer load karo — FORMAT DEKH KAR.
+
+    BUG: `HFTokenizer.load()` unconditionally call kiya, par file
+    `ScratchBPE.save()` ka format thi ->
+      ValueError: unknown keys in the tokenizer.json:
+      `kind`, `merges`, `next_id`, `vocab_size`
+    (CI run 51388957489)
+
+    FIX: JSON ke keys dekho, phir sahi class se load karo.
+    """
+    import json as _json
+    try:
+        d = _json.load(open(path, encoding='utf-8'))
+    except Exception:
+        d = {}
+    # ScratchBPE ka format: kind/merges/next_id/vocab_size
+    if ScratchBPE is not None and ('kind' in d or 'merges' in d or 'next_id' in d):
+        return ScratchBPE.load(path)
+    return HFTokenizer.load(path)
+
 # CORPUS — repo me NAHI hai (gitignored, private data).
 #
 # CI me `data/corpus.txt` nahi hota -> FileNotFoundError -> workflow fail
@@ -174,7 +200,7 @@ else:
 # model ke vocab size se hi banao — taki match kare.
 _tok_path = os.path.join(ROOT, 'checkpoints', 'tokenizer.json')
 if os.path.exists(_tok_path):
-    tok = HFTokenizer.load(_tok_path)
+    tok = _load_tokenizer(_tok_path)
     print(f'NOTE: tokenizer checkpoint se load ({_tok_path})')
 else:
     _mvocab = int(mt.vocab_size) if 'mt' in dir() and hasattr(mt, 'vocab_size') else 200
