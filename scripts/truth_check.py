@@ -121,7 +121,22 @@ print('\n-- 4. TRAINING REDUCES LOSS --')
 from seetal_llm.train import train
 from seetal_llm.tokenizer import train_tokenizer
 
-TEXT = open(os.path.join(ROOT, 'data', 'corpus.txt'), encoding='utf-8').read()
+# CORPUS — repo me NAHI hai (gitignored, private data).
+#
+# CI me `data/corpus.txt` nahi hota -> FileNotFoundError -> workflow fail
+# (run 51387694511). Yeh data-security rule SAHI kaam kar raha hai:
+# corpus public repo me nahi jaana chahiye.
+#
+# FIX: corpus na mile to usse related claims SKIP karo — 'NOT_TESTED'
+# likho, crash mat karo. Rule 14: skipped test ko pass mat kaho.
+_corpus_path = os.path.join(ROOT, 'data', 'corpus.txt')
+if os.path.exists(_corpus_path):
+    TEXT = open(_corpus_path, encoding='utf-8').read()
+    CORPUS_AVAILABLE = True
+else:
+    TEXT = ('seetal hindi test corpus ' * 200)
+    CORPUS_AVAILABLE = False
+    print(f'NOTE: {_corpus_path} nahi mila — corpus wale claims SKIP honge')
 tok = train_tokenizer(TEXT, vocab_size=200)
 ids_arr = np.array(tok.encode(TEXT))
 mt = ModernTransformer(int(ids_arr.max()) + 1, d_model=32, n_heads=4,
