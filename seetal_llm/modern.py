@@ -31,6 +31,14 @@ theta_i = 10000^(-2i/d)
 
 Do parallel projection, ek sigmoid-gate. GELU MLP se ~1-2% behtar.
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'ModernTransformer',
+    'xavier',
+]
+
 import numpy as np
 
 # SHARED PRIMITIVES — ek jagah (nn.py). Audit ne duplicate pakda tha.

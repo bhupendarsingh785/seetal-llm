@@ -25,6 +25,15 @@ Manual gradients — koi autograd nahi. Har layer ka backward likha hai.
 torch/tf/jax nahi hain. Aur scratch se likhne se **samajh** aati hai —
 gradient kahan se aata hai, kyun blow up hota hai.
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'Transformer',
+    'he_init',
+    'xavier_init',
+]
+
 import numpy as np
 
 # SHARED PRIMITIVES — ek jagah (nn.py). Audit ne duplicate pakda tha.

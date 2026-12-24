@@ -15,6 +15,15 @@ hai ya **seekh** raha hai. Train loss girta rehta hai chahe overfit ho.
 - **Ott et al. 2018** — "Scaling Neural Machine Translation" (accumulation)
 - **Srivastava et al. 2014** — Dropout (overfitting se bachao)
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'accumulate_grad',
+    'split_data',
+    'train_with_val',
+]
+
 import numpy as np
 
 

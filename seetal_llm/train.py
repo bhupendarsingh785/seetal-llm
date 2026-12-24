@@ -12,6 +12,16 @@
 Transformer me gradient kabhi kabhi 10-100x chhalak jaata hai. Clip karke
 update ka size seemit rakhte hain. Bina clip ke loss NaN ho jaata hai.
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'cross_entropy',
+    'get_batch',
+    'lr_at',
+    'train',
+]
+
 import numpy as np
 
 

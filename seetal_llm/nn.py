@@ -19,6 +19,26 @@
 | `rmsnorm` / `rmsnorm_back` | RMSNorm (modern) |
 | `rope_tables` / `apply_rope` / `apply_rope_back` / `apply_rope_at` | RoPE |
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'apply_rope',
+    'apply_rope_at',
+    'apply_rope_back',
+    'causal_mask',
+    'gelu',
+    'gelu_grad',
+    'layernorm',
+    'layernorm_back',
+    'rmsnorm',
+    'rmsnorm_back',
+    'rope_tables',
+    'softmax',
+    'swish',
+    'swish_grad',
+]
+
 import numpy as np
 
 

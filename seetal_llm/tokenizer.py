@@ -12,6 +12,15 @@ shabd ek token, durlabh shabd sub-word me toot jaata hai.
 
 Dono ka **same interface** — baaki code ko farak nahi padta.
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'HFTokenizer',
+    'ScratchBPE',
+    'train_tokenizer',
+]
+
 import json
 import os
 import re

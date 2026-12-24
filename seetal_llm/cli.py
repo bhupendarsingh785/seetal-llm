@@ -5,6 +5,18 @@
     python3 -m seetal_llm.cli gen    "सीखना" --tokens 30
     python3 -m seetal_llm.cli info
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'CKPT',
+    'ROOT',
+    'cmd_gen',
+    'cmd_info',
+    'cmd_train',
+    'main',
+]
+
 import argparse
 import os
 import sys

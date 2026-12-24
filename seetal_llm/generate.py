@@ -6,6 +6,14 @@
 - **Fan et al. 2018** — top-k sampling
 - Temperature — logits ka scaling
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'generate',
+    'softmax_np',
+]
+
 import numpy as np
 
 

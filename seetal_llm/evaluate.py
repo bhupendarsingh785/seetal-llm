@@ -5,6 +5,13 @@ replacement for held-out document-level benchmark suites.
 """
 from __future__ import annotations
 
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'evaluate_loss',
+]
+
+
 import math
 import numpy as np
 

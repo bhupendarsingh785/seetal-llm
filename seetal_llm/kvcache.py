@@ -33,6 +33,15 @@ Query hamesha naya, K/V cache se.
 - **Pope et al. 2022** — "Efficiently Scaling Transformer Inference"
 - **Ainslie et al. 2023** — GQA (KV heads kam = cache chhota)
 """
+
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'KVCache',
+    'forward_cached',
+    'generate_cached',
+]
+
 import numpy as np
 
 from .nn import rmsnorm, swish, softmax, apply_rope_at

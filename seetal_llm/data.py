@@ -5,6 +5,16 @@ license and collection method are recorded. No data is uploaded or fetched.
 """
 from __future__ import annotations
 
+
+# Public API — kya bahar se use ho sakta hai
+__all__ = [
+    'audit_text_file',
+    'build_manifest',
+    'sha256_file',
+    'validate_jsonl_record',
+]
+
+
 import hashlib
 import json
 from pathlib import Path
