@@ -1,9 +1,9 @@
 {
  "root": "/home/runner/work/seetal-llm/seetal-llm",
  "inventory": {
-  "files": 71,
-  "total_bytes": 307636,
-  "total_lines": 8500,
+  "files": 74,
+  "total_bytes": 321451,
+  "total_lines": 8883,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -19,9 +19,9 @@
    },
    {
     "file": "README.md",
-    "bytes": 3950,
-    "lines": 78,
-    "sha256": "c8953a30f53bbb6e"
+    "bytes": 4608,
+    "lines": 96,
+    "sha256": "3e78fc9e06b713b3"
    },
    {
     "file": "configs/model-moe-hybrid-small.json",
@@ -102,6 +102,12 @@
     "sha256": "c94e69e751686f2d"
    },
    {
+    "file": "docs/OPEN-DATA.md",
+    "bytes": 2228,
+    "lines": 57,
+    "sha256": "e383f889561ec72c"
+   },
+   {
     "file": "docs/RESEARCH_REFERENCES.md",
     "bytes": 3916,
     "lines": 56,
@@ -171,19 +177,19 @@
     "file": "reports/leak_check.json",
     "bytes": 33,
     "lines": 4,
-    "sha256": "e2a7daa9707998d5"
+    "sha256": "06cc80d49372c9bf"
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 15101,
-    "lines": 724,
-    "sha256": "dc349c6b34294e17"
+    "bytes": 15976,
+    "lines": 761,
+    "sha256": "7be0f8b760d0c214"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1060,
+    "bytes": 1059,
     "lines": 58,
-    "sha256": "51b27bdc5dcbf86f"
+    "sha256": "1cce9db604956334"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -211,15 +217,21 @@
    },
    {
     "file": "scripts/audit_repo.py",
-    "bytes": 17240,
-    "lines": 386,
-    "sha256": "8d2dd7aaa3cd21c0"
+    "bytes": 17591,
+    "lines": 391,
+    "sha256": "eb6cb008d056d284"
    },
    {
     "file": "scripts/build_model.py",
     "bytes": 3008,
     "lines": 81,
     "sha256": "ca1e18293f79222c"
+   },
+   {
+    "file": "scripts/build_open_corpus.py",
+    "bytes": 4653,
+    "lines": 141,
+    "sha256": "a80f09aed4467b36"
    },
    {
     "file": "scripts/export_web.py",
@@ -246,10 +258,16 @@
     "sha256": "e261873bf40291d8"
    },
    {
+    "file": "scripts/train_open.py",
+    "bytes": 4777,
+    "lines": 121,
+    "sha256": "3abd5d447eac5dcd"
+   },
+   {
     "file": "scripts/truth_check.py",
-    "bytes": 12080,
-    "lines": 283,
-    "sha256": "efdda3a7055e7900"
+    "bytes": 12354,
+    "lines": 287,
+    "sha256": "f2a716c7f89c3622"
    },
    {
     "file": "seetal_llm/__init__.py",
@@ -438,6 +456,7 @@
    "argparse": [
     "scripts/audit_corpus.py",
     "scripts/export_web.py",
+    "scripts/train_open.py",
     "seetal_llm/cli.py"
    ],
    "base64": [
@@ -454,6 +473,7 @@
    ],
    "hashlib": [
     "scripts/audit_repo.py",
+    "scripts/build_open_corpus.py",
     "seetal_llm/data.py"
    ],
    "importlib": [
@@ -462,10 +482,12 @@
    "json": [
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
+    "scripts/build_open_corpus.py",
     "scripts/export_web.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
     "scripts/self_upgrade.py",
+    "scripts/train_open.py",
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
@@ -482,10 +504,12 @@
    "os": [
     "scripts/audit_repo.py",
     "scripts/build_model.py",
+    "scripts/build_open_corpus.py",
     "scripts/export_web.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
     "scripts/self_upgrade.py",
+    "scripts/train_open.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "seetal_llm/distributed/factory.py",
@@ -520,10 +544,12 @@
     "scripts/audit_corpus.py",
     "scripts/audit_repo.py",
     "scripts/build_model.py",
+    "scripts/build_open_corpus.py",
     "scripts/export_web.py",
     "scripts/history_scan.py",
     "scripts/leak_check.py",
     "scripts/self_upgrade.py",
+    "scripts/train_open.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
     "tests/test_cli.py",
@@ -537,6 +563,7 @@
    ],
    "time": [
     "scripts/self_upgrade.py",
+    "scripts/train_open.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py"
    ],
@@ -552,6 +579,7 @@
     "scripts/audit_corpus.py",
     "scripts/build_model.py",
     "scripts/export_web.py",
+    "scripts/train_open.py",
     "scripts/truth_check.py",
     "seetal_llm/distributed/__init__.py",
     "seetal_llm/distributed/factory.py",
@@ -567,7 +595,9 @@
   },
   "external": {
    "__future__": [
+    "scripts/build_open_corpus.py",
     "scripts/self_upgrade.py",
+    "scripts/train_open.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
     "seetal_llm/distributed/factory.py",
@@ -587,6 +617,7 @@
    "numpy": [
     "scripts/build_model.py",
     "scripts/export_web.py",
+    "scripts/train_open.py",
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/cli.py",
@@ -604,12 +635,18 @@
     "tests/test_optim.py",
     "tests/test_scale_stack.py"
    ],
+   "pandas": [
+    "scripts/build_open_corpus.py"
+   ],
    "tokenizers": [
     "scripts/export_web.py",
     "seetal_llm/tokenizer.py"
    ],
    "torchcodec": [
     "seetal_llm/multimodal/media_io.py"
+   ],
+   "urllib": [
+    "scripts/build_open_corpus.py"
    ]
   },
   "prohibited": {},
@@ -627,9 +664,9 @@
   }
  },
  "symbols": {
-  "functions": 86,
+  "functions": 93,
   "classes": 48,
-  "functions_without_doc": 45,
+  "functions_without_doc": 50,
   "longest": [
    {
     "file": "scripts/export_web.py",
@@ -638,16 +675,16 @@
     "args": 3,
     "doc": false,
     "lines": 88,
-    "body": "-8052225668612731565"
+    "body": "3871929163674833764"
    },
    {
     "file": "scripts/audit_repo.py",
     "name": "main",
-    "line": 303,
+    "line": 308,
     "args": 0,
     "doc": false,
     "lines": 79,
-    "body": "5364594829287103696"
+    "body": "-5150852815899808694"
    },
    {
     "file": "scripts/self_upgrade.py",
@@ -656,7 +693,16 @@
     "args": 0,
     "doc": false,
     "lines": 71,
-    "body": "6141963602988164653"
+    "body": "8406797461258299831"
+   },
+   {
+    "file": "scripts/train_open.py",
+    "name": "main",
+    "line": 48,
+    "args": 0,
+    "doc": false,
+    "lines": 69,
+    "body": "-9160790784856142855"
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -665,16 +711,7 @@
     "args": 3,
     "doc": true,
     "lines": 67,
-    "body": "-9000327697637279567"
-   },
-   {
-    "file": "seetal_llm/optim.py",
-    "name": "train_with_val",
-    "line": 83,
-    "args": 12,
-    "doc": true,
-    "lines": 67,
-    "body": "-1582950179789089468"
+    "body": "-303932847592769585"
    }
   ]
  },
