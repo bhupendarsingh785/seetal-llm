@@ -31,6 +31,15 @@ python -m seetal_llm.cli train --data data/corpus.txt --steps 100
 python -m seetal_llm.cli gen "नमस्ते" --tokens 30
 ```
 
+## v2 — seetal-llm-2
+
+Isi project ka **v2** (PyTorch-native: RoPE + GQA + SwiGLU + KV cache):
+https://github.com/bhupendarsingh785/seetal-llm-2
+
+`seetal_llm_2/bridge.py` is v1 ke weights se v2 "grow" karta hai
+(zero-padding, function-preserving) — dono ek hi tokenizer aur ek hi
+corpus par hain. Dekho `seetal-llm-2/docs/LINEAGE.md`.
+
 ## Open-source data (24 Dec 2026)
 
 Training on public datasets — sources + license in `docs/OPEN-DATA.md`.
