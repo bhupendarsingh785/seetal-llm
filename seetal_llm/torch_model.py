@@ -16,13 +16,15 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# threads (24 Dec 2026 — naapa)
-#   nproc = 1 dikhata hai, par 4 threads 512x512 matmul par 35% tez:
-#   threads 1 -> 3.1 ms | threads 4 -> 2.2 ms (3 rep, consistent)
-#   chhote model par farak nahi (1.43 vs 1.51 ms — noise)
-if torch.get_num_threads() < 4:
+# threads — 24 Dec 2026 dobara naapa (stuck node process kill karne ke baad):
+#   1 CPU par model step: threads 1 = 40ms, 2 = 46ms, 4 = 53ms
+#   -> 1 CPU par zyada threads OVERHEAD hai. Pehla naap galat tha
+#   (ek stuck process 58.8% CPU kha raha tha).
+import os as _os
+_cpus = _os.cpu_count() or 1
+if torch.get_num_threads() != _cpus:
     try:
-        torch.set_num_threads(4)
+        torch.set_num_threads(_cpus)
     except Exception:
         pass
 
