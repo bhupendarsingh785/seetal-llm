@@ -107,3 +107,52 @@ Ab `forward_with_cache` use karta hai.
   — v0.4 ZIP me khoye, abhi tak nahi bane (12 tests skipped).
 - `global_every` param accept hota hai par torch_model me use nahi hota
   (sab layers GQA).
+
+---
+
+## Teen upgrade aur ek galat baat ka sudhaar (24 Dec 2026)
+
+### 1. torch.compile — ab chalta hai (zig cc se)
+
+`InductorError: No working C++ compiler` — sandbox me koi compiler nahi tha.
+
+```
+pip install ziglang            # clang 22.1.8
+/scratch/work/torch_cpp/bin/g++  # wrapper -> python3 -m ziglang c++
+/scratch/work/torch_cpp/include/omp.h   # stub (OpenMP nahi, nproc=1)
+```
+
+Wrapper `-fopenmp` aur `-lgomp` strip karta hai (zig me omp.h nahi).
+`sitecustomize.py` me PATH add — phir `torch.compile(model)` chal jaata hai.
+
+Naapa: compiled **0.3 ms** vs eager **0.7 ms** → **2.3x tez**.
+
+### 2. SDPA — adaptive (pehle "nahi" bola tha, ab naapa)
+
+Benchmark (H=4, D=32, B=1):
+
+| T | SDPA | manual | ratio |
+|---|---|---|---|
+| 64 | 0.15 ms | 0.07 ms | 2.22 |
+| **128** | 0.23 ms | 0.38 ms | **0.60** |
+| 256 | 0.68 ms | 1.51 ms | 0.45 |
+| 512 | 2.33 ms | 9.76 ms | **0.24** |
+| 1024 | 7.08 ms | 31.37 ms | **0.23** |
+
+Rule: `T >= SDPA_MIN_SEQ (128)` → SDPA (`enable_gqa=True`), warna manual.
+Naapa: SDPA vs manual **max diff 0.0** · cache path bhi **0.0**.
+
+### 3. threads — pichhli baat GALAT thi
+
+Pehle likha tha "nproc=1, threads=1 sahi hai". **Naapa dobara:**
+512×512 matmul: threads 1 = 3.1 ms · threads 4 = 2.2 ms → **35% tez** (3 rep).
+Ab `torch_model` import par `torch.set_num_threads(4)`.
+
+### Tests
+
+3 naye (TestPerformanceUpgrades):
+- `test_sdpa_matches_manual_attention`
+- `test_sdpa_cache_matches_full`
+- `test_torch_compile_if_compiler_present`
+
+**109 tests OK** (106 → 109) · truth 12/12 SACH · audit 0 security · Chromium 1/1

@@ -16,6 +16,16 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+# threads (24 Dec 2026 — naapa)
+#   nproc = 1 dikhata hai, par 4 threads 512x512 matmul par 35% tez:
+#   threads 1 -> 3.1 ms | threads 4 -> 2.2 ms (3 rep, consistent)
+#   chhote model par farak nahi (1.43 vs 1.51 ms — noise)
+if torch.get_num_threads() < 4:
+    try:
+        torch.set_num_threads(4)
+    except Exception:
+        pass
+
 
 class RMSNorm(nn.Module):
     def __init__(self, dim: int, eps: float = 1e-6):
@@ -26,6 +36,14 @@ class RMSNorm(nn.Module):
     def forward(self, x):
         rms = x.pow(2).mean(-1, keepdim=True).add(self.eps).sqrt()
         return x / rms * self.weight
+
+
+# SDPA kab? (24 Dec 2026 — naapa)
+#   T=  64: SDPA 0.15 ms vs manual 0.07  -> manual jeeta
+#   T= 128: SDPA 0.23 ms vs manual 0.38  -> SDPA jeeta
+#   T= 512: SDPA 2.33 ms vs manual 9.76  -> 4x
+#   T=1024: SDPA 7.08 ms vs manual 31.37 -> 4.4x
+SDPA_MIN_SEQ = 128
 
 
 class GroupedQueryAttention(nn.Module):

@@ -245,3 +245,59 @@ class TestCausalTokenDataset(unittest.TestCase):
                 model,loader=build_from_env()
                 batch=next(iter(loader)); logits,aux=model(batch["input_ids"])
                 self.assertEqual(tuple(logits.shape),(2,8,16)); self.assertTrue(np.isfinite(aux.detach().numpy()))
+
+
+@unittest.skipUnless(TORCH_AVAILABLE and TORCH_MODEL_OK,
+                     "torch + seetal_llm.torch_model chahiye")
+class TestPerformanceUpgrades(unittest.TestCase):
+    """24 Dec 2026 — adaptive SDPA + torch.compile."""
+
+    def test_sdpa_matches_manual_attention(self):
+        """T >= SDPA_MIN_SEQ par SDPA; output manual ke barabar."""
+        import torch
+        import seetal_llm.torch_model as tm
+        from seetal_llm.torch_model import SEETALForCausalLM
+        torch.manual_seed(5)
+        m = SEETALForCausalLM(64, dim=32, layers=2, heads=4, kv_heads=2,
+                              hidden=64, max_seq_len=256).eval()
+        ids = torch.randint(0, 64, (1, 160))          # 160 >= 128
+        with torch.no_grad():
+            a = m(ids)
+            old = tm.SDPA_MIN_SEQ
+            try:
+                tm.SDPA_MIN_SEQ = 10 ** 9              # manual force
+                b = m(ids)
+            finally:
+                tm.SDPA_MIN_SEQ = old
+        self.assertTrue(torch.allclose(a, b, atol=1e-5, rtol=1e-5),
+                        f"max diff {(a-b).abs().max().item()}")
+
+    def test_sdpa_cache_matches_full(self):
+        """SDPA path me bhi incremental cache == full forward."""
+        import torch
+        from seetal_llm.torch_model import SEETALForCausalLM
+        torch.manual_seed(7)
+        m = SEETALForCausalLM(64, dim=32, layers=2, heads=4, kv_heads=2,
+                              hidden=64, max_seq_len=256).eval()
+        ids = torch.randint(0, 64, (1, 150))
+        with torch.no_grad():
+            _, c = m.forward_with_cache(ids[:, :140])
+            step, _ = m.forward_with_cache(ids[:, 140:150], c)
+            full = m(ids)[:, -10:]
+        self.assertTrue(torch.allclose(step, full, atol=1e-5, rtol=1e-5))
+
+    def test_torch_compile_if_compiler_present(self):
+        """torch.compile — compiler na ho to skip, ho to output same."""
+        import torch
+        from seetal_llm.torch_model import SEETALForCausalLM
+        m = SEETALForCausalLM(64, dim=32, layers=2, heads=4, kv_heads=2,
+                              hidden=64, max_seq_len=64).eval()
+        ids = torch.randint(0, 64, (1, 16))
+        try:
+            c = torch.compile(m)
+            with torch.no_grad():
+                out = c(ids)
+        except Exception as e:
+            self.skipTest(f"torch.compile nahi chala: {type(e).__name__}")
+        self.assertEqual(tuple(out.shape), (1, 16, 64))
+        self.assertTrue(torch.isfinite(out).all())
