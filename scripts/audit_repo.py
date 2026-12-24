@@ -257,6 +257,11 @@ def security():
                     #
                     # NAAM SE pahchano, list se nahi — warna har naye
                     # scanner par yeh line badalni padegi (3 baar hua).
+                    # DATA DOWNLOAD — open-source corpus (24 Dec 2026).
+                    # Iska kaam hi HuggingFace se public dataset laana hai.
+                    # Sirf isi file ke liye NETWORK allowed (list chhoti hai).
+                    if relposix == 'scripts/build_open_corpus.py' and kind == 'NETWORK':
+                        continue
                     if kind == 'SUBPROCESS' and relposix.startswith('scripts/'):
                         stem = os.path.basename(relposix)
                         if any(k in stem for k in ('check', 'scan', 'audit',

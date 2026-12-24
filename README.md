@@ -31,6 +31,24 @@ python -m seetal_llm.cli train --data data/corpus.txt --steps 100
 python -m seetal_llm.cli gen "नमस्ते" --tokens 30
 ```
 
+## Open-source data (24 Dec 2026)
+
+Training on public datasets — sources + license in `docs/OPEN-DATA.md`.
+
+```bash
+python scripts/build_open_corpus.py     # HF se download -> clean -> split
+python scripts/train_open.py --steps 3000
+```
+
+| dataset | license | kitna |
+|---|---|---|
+| `mgks/hindi-text-corpus-24M-cleaned` (sample) | CC BY-NC 4.0 | 8,029 docs |
+| `findnitai/english-to-hinglish` | Apache-2.0 | 60,000 sentences |
+
+`data/corpus-open.txt` (6.26 MB train) + `data/corpus-open-val.txt` (718 KB).
+**Data git me nahi jaata** — `data/*.txt` + `data/open-raw/` gitignored.
+CC BY-NC = research/non-commercial; commercial use se pehle hatana hoga.
+
 The corpus audit writes a JSON report and explicitly marks files **UNVERIFIED** until source and license provenance are supplied. It does not download, publish or approve data.
 
 ## Important data finding

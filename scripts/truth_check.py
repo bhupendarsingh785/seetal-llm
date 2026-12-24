@@ -67,8 +67,12 @@ print('\n-- 2. BROWSER PARITY --')
 web_model = os.path.join(ROOT, 'web', 'model.json')
 if os.path.exists(web_model):
     payload = json.load(open(web_model, encoding='utf-8'))
-    claim('web model.json params', '189,248', f"{payload['meta']['params']:,}",
-          payload['meta']['params'] == 189248)
+    # 24 Dec 2026: hardcoded 189,248 tha — naya checkpoint (open corpus
+    # training, 388,544) aate hi jhooth ho gaya. Ab checkpoint se compare.
+    _ck = ModernTransformer.load(os.path.join(ROOT, 'checkpoints', 'model.npz'))
+    claim('web model.json params == checkpoint', f"{_ck.n_params():,}",
+          f"{payload['meta']['params']:,}",
+          payload['meta']['params'] == _ck.n_params())
     _web_vocab = len(payload.get('vocab', {}))
     claim('web vocab entries', str(_web_vocab), str(_web_vocab),
           _web_vocab > 0)

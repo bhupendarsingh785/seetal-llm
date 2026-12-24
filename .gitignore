@@ -31,3 +31,6 @@ credentials.json
 # ── REPORTS (mein user data ho sakta hai) ──
 reports/*.json
 mapping/*.json
+
+# open-source raw downloads (parquet/jsonl) — data repo me nahi
+data/open-raw/
