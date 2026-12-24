@@ -94,10 +94,17 @@ class MLP(nn.Module):
 
 
 class Block(nn.Module):
-    def __init__(self, dim: int, heads: int, kv_heads: int, hidden: int):
+    def __init__(self, dim: int, heads: int, kv_heads: int, hidden: int,
+                 layer_idx: int = 0, global_every: int = 1):
         super().__init__()
+        # global_every: har global_every-th layer global GQA, baaki linear
+        self.is_global = (layer_idx % global_every == 0)
         self.norm1 = RMSNorm(dim)
-        self.attn = GroupedQueryAttention(dim, heads, kv_heads)
+        if self.is_global:
+            self.attn = GroupedQueryAttention(dim, heads, kv_heads)
+        else:
+            from seetal_llm.hybrid_attention import CausalLinearAttention
+            self.attn = CausalLinearAttention(dim, heads)
         self.norm2 = RMSNorm(dim)
         self.mlp = MLP(dim, hidden)
 
@@ -124,8 +131,11 @@ class SEETALForCausalLM(nn.Module):
         self.max_seq_len = max_seq_len
         self.num_experts = num_experts
         self.embed = nn.Embedding(vocab_size, dim)
+        if global_every < 1:
+            raise ValueError("global_every >= 1 chahiye")
         self.blocks = nn.ModuleList(
-            [Block(dim, heads, kv_heads, hidden) for _ in range(layers)])
+            [Block(dim, heads, kv_heads, hidden, layer_idx=i,
+                   global_every=global_every) for i in range(layers)])
         self.norm = RMSNorm(dim)
         self.lm_head = nn.Linear(dim, vocab_size, bias=False)
 
