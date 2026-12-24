@@ -2,8 +2,8 @@
  "root": "/home/runner/work/seetal-llm/seetal-llm",
  "inventory": {
   "files": 74,
-  "total_bytes": 321451,
-  "total_lines": 8883,
+  "total_bytes": 321905,
+  "total_lines": 8895,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -19,9 +19,9 @@
    },
    {
     "file": "README.md",
-    "bytes": 4608,
-    "lines": 96,
-    "sha256": "3e78fc9e06b713b3"
+    "bytes": 4947,
+    "lines": 105,
+    "sha256": "c5a857fbe471654d"
    },
    {
     "file": "configs/model-moe-hybrid-small.json",
@@ -181,15 +181,15 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 15976,
-    "lines": 761,
-    "sha256": "7be0f8b760d0c214"
+    "bytes": 16009,
+    "lines": 762,
+    "sha256": "9799982551308259"
    },
    {
     "file": "reports/truth_check.json",
     "bytes": 1059,
     "lines": 58,
-    "sha256": "1cce9db604956334"
+    "sha256": "f1801ffeee332994"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -409,9 +409,9 @@
    },
    {
     "file": "seetal_llm/torch_model.py",
-    "bytes": 8606,
-    "lines": 222,
-    "sha256": "2c94e19076fae188"
+    "bytes": 8688,
+    "lines": 224,
+    "sha256": "27b20153c0db739d"
    },
    {
     "file": "seetal_llm/train.py",
@@ -515,6 +515,7 @@
     "seetal_llm/distributed/factory.py",
     "seetal_llm/distributed/train.py",
     "seetal_llm/tokenizer.py",
+    "seetal_llm/torch_model.py",
     "tests/test_cli.py",
     "tests/test_llm.py",
     "tests/test_optim.py",
@@ -675,7 +676,7 @@
     "args": 3,
     "doc": false,
     "lines": 88,
-    "body": "3871929163674833764"
+    "body": "8135965612624976073"
    },
    {
     "file": "scripts/audit_repo.py",
@@ -684,7 +685,7 @@
     "args": 0,
     "doc": false,
     "lines": 79,
-    "body": "-5150852815899808694"
+    "body": "-2127231320049314852"
    },
    {
     "file": "scripts/self_upgrade.py",
@@ -693,7 +694,7 @@
     "args": 0,
     "doc": false,
     "lines": 71,
-    "body": "8406797461258299831"
+    "body": "6671467816814240474"
    },
    {
     "file": "scripts/train_open.py",
@@ -702,7 +703,7 @@
     "args": 0,
     "doc": false,
     "lines": 69,
-    "body": "-9160790784856142855"
+    "body": "2960185774643725596"
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -711,7 +712,7 @@
     "args": 3,
     "doc": true,
     "lines": 67,
-    "body": "-303932847592769585"
+    "body": "8586197377229076155"
    }
   ]
  },
