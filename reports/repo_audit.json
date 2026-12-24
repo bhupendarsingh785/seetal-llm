@@ -1,9 +1,9 @@
 {
- "root": "/home/runner/work/seetal-llm/seetal-llm",
+ "root": "/tmp/sllm",
  "inventory": {
-  "files": 74,
-  "total_bytes": 321905,
-  "total_lines": 8895,
+  "files": 82,
+  "total_bytes": 37238899,
+  "total_lines": 277970,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -52,6 +52,36 @@
     "bytes": 886,
     "lines": 33,
     "sha256": "b426b05e0c2456ea"
+   },
+   {
+    "file": "data/corpus-big.txt",
+    "bytes": 701487,
+    "lines": 20393,
+    "sha256": "afb06ae9497b57ca"
+   },
+   {
+    "file": "data/corpus-open-val.txt",
+    "bytes": 717794,
+    "lines": 6023,
+    "sha256": "dc6b2478301d043d"
+   },
+   {
+    "file": "data/corpus-open.txt",
+    "bytes": 6263930,
+    "lines": 53390,
+    "sha256": "4e5c2fee025dcc98"
+   },
+   {
+    "file": "data/corpus.txt",
+    "bytes": 3366,
+    "lines": 26,
+    "sha256": "86451136f60fb9cf"
+   },
+   {
+    "file": "data/open-raw/hinglish.json",
+    "bytes": 27122089,
+    "lines": 189103,
+    "sha256": "34d5abc0b1f1c301"
    },
    {
     "file": "docs/ARCHITECTURE_2026.md",
@@ -181,15 +211,27 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 16009,
-    "lines": 762,
-    "sha256": "9799982551308259"
+    "bytes": 16940,
+    "lines": 810,
+    "sha256": "8cb84a2e2d614cd6"
+   },
+   {
+    "file": "reports/self_upgrade.json",
+    "bytes": 769,
+    "lines": 38,
+    "sha256": "7adbbab64f8dde34"
+   },
+   {
+    "file": "reports/train-open.json",
+    "bytes": 563,
+    "lines": 25,
+    "sha256": "73bd282f770da4df"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1059,
-    "lines": 58,
-    "sha256": "f1801ffeee332994"
+    "bytes": 1547,
+    "lines": 86,
+    "sha256": "12693b43d268f086"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -448,6 +490,12 @@
     "bytes": 3008,
     "lines": 109,
     "sha256": "dddfc4dcb49ac014"
+   },
+   {
+    "file": "web/model.json",
+    "bytes": 2105577,
+    "lines": 1,
+    "sha256": "89651c265f53444c"
    }
   ]
  },
@@ -676,7 +724,7 @@
     "args": 3,
     "doc": false,
     "lines": 88,
-    "body": "8135965612624976073"
+    "body": "6701096318538433918"
    },
    {
     "file": "scripts/audit_repo.py",
@@ -685,7 +733,7 @@
     "args": 0,
     "doc": false,
     "lines": 79,
-    "body": "-2127231320049314852"
+    "body": "8550401789338115640"
    },
    {
     "file": "scripts/self_upgrade.py",
@@ -694,7 +742,7 @@
     "args": 0,
     "doc": false,
     "lines": 71,
-    "body": "6671467816814240474"
+    "body": "1661977117740376392"
    },
    {
     "file": "scripts/train_open.py",
@@ -703,7 +751,7 @@
     "args": 0,
     "doc": false,
     "lines": 69,
-    "body": "2960185774643725596"
+    "body": "2498865549501248087"
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -712,7 +760,7 @@
     "args": 3,
     "doc": true,
     "lines": 67,
-    "body": "8586197377229076155"
+    "body": "893442178259587093"
    }
   ]
  },
