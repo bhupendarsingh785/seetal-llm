@@ -2,8 +2,8 @@
  "root": "/home/runner/work/seetal-llm/seetal-llm",
  "inventory": {
   "files": 61,
-  "total_bytes": 278974,
-  "total_lines": 7715,
+  "total_bytes": 280812,
+  "total_lines": 7770,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -121,9 +121,9 @@
    },
    {
     "file": "docs/TORCH-FIX.md",
-    "bytes": 1680,
-    "lines": 61,
-    "sha256": "f5e1b66361ef5e99"
+    "bytes": 3250,
+    "lines": 110,
+    "sha256": "08455fa31220fee3"
    },
    {
     "file": "docs/TRUTH_CHECK.md",
@@ -169,15 +169,15 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 13276,
+    "bytes": 13277,
     "lines": 664,
-    "sha256": "6664ead37676af66"
+    "sha256": "e077cae796fbe116"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1059,
+    "bytes": 1058,
     "lines": 58,
-    "sha256": "f398814195de22d1"
+    "sha256": "86cc2bfcaf123338"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -331,9 +331,9 @@
    },
    {
     "file": "seetal_llm/torch_model.py",
-    "bytes": 7118,
-    "lines": 186,
-    "sha256": "d3c22373564d4bf8"
+    "bytes": 7386,
+    "lines": 192,
+    "sha256": "5b5e1ae1b5294405"
    },
    {
     "file": "seetal_llm/train.py",
