@@ -13,6 +13,18 @@ name: self-upgrade
 # KYA NAHI KARTA: test delete, weights badalna, force-push, reset --hard.
 # Shak ho to SKIP — report me likhta hai.
 
+# CRON — 21:17 UTC = 02:47 IST
+#
+# KYUN 17 aur 0 nahi:
+#   GitHub docs: 'High load times include the start of every hour. If the
+#   load is sufficiently high enough, some queued jobs may be dropped.'
+#   Pehle '0 21 * * *' tha -> exactly top of hour -> drop ho gaya.
+#   Ab minute 17 -> bheed ke bahar.
+#
+# AUR: workflow file ka koi bhi badlav schedule ko RE-REGISTER karta hai
+# aur waiting period restart kar deta hai. Isliye ab is file ko chhedna
+# nahi hai — ek baar set, phir chhod do.
+
 on:
   workflow_dispatch:
     inputs:
@@ -21,7 +33,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '0 21 * * *'
+    - cron: '17 21 * * *'
   push:
     branches: [main]
     paths:
