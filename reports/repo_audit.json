@@ -1,9 +1,9 @@
 {
  "root": "/home/runner/work/seetal-llm/seetal-llm",
  "inventory": {
-  "files": 57,
-  "total_bytes": 264513,
-  "total_lines": 7304,
+  "files": 61,
+  "total_bytes": 278974,
+  "total_lines": 7715,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -120,6 +120,12 @@
     "sha256": "8944d849e181075c"
    },
    {
+    "file": "docs/TORCH-FIX.md",
+    "bytes": 1680,
+    "lines": 61,
+    "sha256": "f5e1b66361ef5e99"
+   },
+   {
     "file": "docs/TRUTH_CHECK.md",
     "bytes": 2491,
     "lines": 94,
@@ -159,13 +165,13 @@
     "file": "reports/leak_check.json",
     "bytes": 33,
     "lines": 4,
-    "sha256": "2bcbb624a2abbbcc"
+    "sha256": "6d02b124b15620da"
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 12455,
-    "lines": 628,
-    "sha256": "42fbdb63e277cf6d"
+    "bytes": 13276,
+    "lines": 664,
+    "sha256": "6664ead37676af66"
    },
    {
     "file": "reports/truth_check.json",
@@ -276,6 +282,12 @@
     "sha256": "fab5bab238fdb67a"
    },
    {
+    "file": "seetal_llm/hybrid_attention.py",
+    "bytes": 2469,
+    "lines": 70,
+    "sha256": "20fd8c6bd20ff666"
+   },
+   {
     "file": "seetal_llm/kvcache.py",
     "bytes": 6529,
     "lines": 211,
@@ -294,6 +306,12 @@
     "sha256": "00bac6679c7f9260"
    },
    {
+    "file": "seetal_llm/moe.py",
+    "bytes": 2141,
+    "lines": 55,
+    "sha256": "3afa27686d51a274"
+   },
+   {
     "file": "seetal_llm/nn.py",
     "bytes": 4881,
     "lines": 156,
@@ -310,6 +328,12 @@
     "bytes": 5665,
     "lines": 206,
     "sha256": "267cab95ed63c596"
+   },
+   {
+    "file": "seetal_llm/torch_model.py",
+    "bytes": 7118,
+    "lines": 186,
+    "sha256": "d3c22373564d4bf8"
    },
    {
     "file": "seetal_llm/train.py",
@@ -337,9 +361,9 @@
    },
    {
     "file": "tests/test_scale_stack.py",
-    "bytes": 13639,
-    "lines": 245,
-    "sha256": "70c6a6c3e9ca45bd"
+    "bytes": 13871,
+    "lines": 248,
+    "sha256": "a4442fe5431b34ef"
    },
    {
     "file": "web/README.md",
@@ -386,7 +410,8 @@
     "tests/test_scale_stack.py"
    ],
    "math": [
-    "seetal_llm/evaluate.py"
+    "seetal_llm/evaluate.py",
+    "seetal_llm/torch_model.py"
    ],
    "os": [
     "scripts/audit_repo.py",
@@ -460,6 +485,8 @@
     "scripts/build_model.py",
     "scripts/export_web.py",
     "scripts/truth_check.py",
+    "seetal_llm/hybrid_attention.py",
+    "seetal_llm/torch_model.py",
     "tests/test_cli.py",
     "tests/test_llm.py",
     "tests/test_optim.py",
@@ -471,7 +498,10 @@
     "scripts/self_upgrade.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
-    "seetal_llm/evaluate.py"
+    "seetal_llm/evaluate.py",
+    "seetal_llm/hybrid_attention.py",
+    "seetal_llm/moe.py",
+    "seetal_llm/torch_model.py"
    ],
    "ast": [
     "scripts/audit_repo.py"
@@ -503,13 +533,16 @@
   "prohibited": {},
   "optional_framework": {
    "torch": [
+    "seetal_llm/hybrid_attention.py",
+    "seetal_llm/moe.py",
+    "seetal_llm/torch_model.py",
     "tests/test_scale_stack.py"
    ]
   }
  },
  "symbols": {
   "functions": 80,
-  "classes": 30,
+  "classes": 38,
   "functions_without_doc": 43,
   "longest": [
    {
@@ -595,12 +628,15 @@
    "data",
    "evaluate",
    "generate",
+   "hybrid_attention",
    "kvcache",
    "model",
    "modern",
+   "moe",
    "nn",
    "optim",
    "tokenizer",
+   "torch_model",
    "train"
   ],
   "tested": [
