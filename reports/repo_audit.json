@@ -1,9 +1,9 @@
 {
  "root": "/home/runner/work/seetal-llm/seetal-llm",
  "inventory": {
-  "files": 61,
-  "total_bytes": 280812,
-  "total_lines": 7770,
+  "files": 71,
+  "total_bytes": 302133,
+  "total_lines": 8372,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -114,6 +114,12 @@
     "sha256": "7993024cf4293242"
    },
    {
+    "file": "docs/SCALE-STACK.md",
+    "bytes": 1976,
+    "lines": 57,
+    "sha256": "9d5085f60b8edfcc"
+   },
+   {
     "file": "docs/SCALE_STACK_V0.4.md",
     "bytes": 8748,
     "lines": 130,
@@ -165,19 +171,19 @@
     "file": "reports/leak_check.json",
     "bytes": 33,
     "lines": 4,
-    "sha256": "6d02b124b15620da"
+    "sha256": "e2a7daa9707998d5"
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 13277,
-    "lines": 664,
-    "sha256": "e077cae796fbe116"
+    "bytes": 15499,
+    "lines": 750,
+    "sha256": "27b6571b60cbf181"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1058,
+    "bytes": 1059,
     "lines": 58,
-    "sha256": "86cc2bfcaf123338"
+    "sha256": "39bd92a020cca15f"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -270,6 +276,24 @@
     "sha256": "ed4308aad9056391"
    },
    {
+    "file": "seetal_llm/distributed/__init__.py",
+    "bytes": 265,
+    "lines": 6,
+    "sha256": "d944bee391b74814"
+   },
+   {
+    "file": "seetal_llm/distributed/factory.py",
+    "bytes": 2670,
+    "lines": 71,
+    "sha256": "6f7768a9cbb2241b"
+   },
+   {
+    "file": "seetal_llm/distributed/train.py",
+    "bytes": 2194,
+    "lines": 65,
+    "sha256": "dbfbfde5ef960805"
+   },
+   {
     "file": "seetal_llm/evaluate.py",
     "bytes": 1711,
     "lines": 53,
@@ -283,9 +307,9 @@
    },
    {
     "file": "seetal_llm/hybrid_attention.py",
-    "bytes": 2469,
-    "lines": 70,
-    "sha256": "20fd8c6bd20ff666"
+    "bytes": 2780,
+    "lines": 75,
+    "sha256": "6978e84c935c968c"
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -312,6 +336,30 @@
     "sha256": "3afa27686d51a274"
    },
    {
+    "file": "seetal_llm/multimodal/__init__.py",
+    "bytes": 352,
+    "lines": 9,
+    "sha256": "b6ce20820ba58c06"
+   },
+   {
+    "file": "seetal_llm/multimodal/audio_features.py",
+    "bytes": 2035,
+    "lines": 57,
+    "sha256": "6f6385f680a83ae7"
+   },
+   {
+    "file": "seetal_llm/multimodal/encoders.py",
+    "bytes": 4169,
+    "lines": 114,
+    "sha256": "e816d7a67aec2335"
+   },
+   {
+    "file": "seetal_llm/multimodal/media_io.py",
+    "bytes": 436,
+    "lines": 13,
+    "sha256": "2bbc6c5f4f60ed86"
+   },
+   {
     "file": "seetal_llm/nn.py",
     "bytes": 4881,
     "lines": 156,
@@ -324,6 +372,18 @@
     "sha256": "3672a25d436c15bd"
    },
    {
+    "file": "seetal_llm/serving/__init__.py",
+    "bytes": 176,
+    "lines": 5,
+    "sha256": "f2cdfa3156162d18"
+   },
+   {
+    "file": "seetal_llm/serving/paged_kv.py",
+    "bytes": 3999,
+    "lines": 104,
+    "sha256": "8866b1e399538689"
+   },
+   {
     "file": "seetal_llm/tokenizer.py",
     "bytes": 5665,
     "lines": 206,
@@ -331,9 +391,9 @@
    },
    {
     "file": "seetal_llm/torch_model.py",
-    "bytes": 7386,
-    "lines": 192,
-    "sha256": "5b5e1ae1b5294405"
+    "bytes": 7901,
+    "lines": 202,
+    "sha256": "8e8ab546da314655"
    },
    {
     "file": "seetal_llm/train.py",
@@ -386,7 +446,11 @@
    "collections": [
     "scripts/audit_repo.py",
     "seetal_llm/data.py",
+    "seetal_llm/serving/paged_kv.py",
     "seetal_llm/tokenizer.py"
+   ],
+   "dataclasses": [
+    "seetal_llm/serving/paged_kv.py"
    ],
    "hashlib": [
     "scripts/audit_repo.py",
@@ -405,12 +469,14 @@
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
+    "seetal_llm/distributed/factory.py",
     "seetal_llm/tokenizer.py",
     "tests/test_llm.py",
     "tests/test_scale_stack.py"
    ],
    "math": [
     "seetal_llm/evaluate.py",
+    "seetal_llm/multimodal/audio_features.py",
     "seetal_llm/torch_model.py"
    ],
    "os": [
@@ -422,6 +488,8 @@
     "scripts/self_upgrade.py",
     "scripts/truth_check.py",
     "seetal_llm/cli.py",
+    "seetal_llm/distributed/factory.py",
+    "seetal_llm/distributed/train.py",
     "seetal_llm/tokenizer.py",
     "tests/test_cli.py",
     "tests/test_llm.py",
@@ -485,7 +553,11 @@
     "scripts/build_model.py",
     "scripts/export_web.py",
     "scripts/truth_check.py",
+    "seetal_llm/distributed/__init__.py",
+    "seetal_llm/distributed/factory.py",
     "seetal_llm/hybrid_attention.py",
+    "seetal_llm/multimodal/__init__.py",
+    "seetal_llm/serving/__init__.py",
     "seetal_llm/torch_model.py",
     "tests/test_cli.py",
     "tests/test_llm.py",
@@ -498,9 +570,15 @@
     "scripts/self_upgrade.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/data.py",
+    "seetal_llm/distributed/factory.py",
+    "seetal_llm/distributed/train.py",
     "seetal_llm/evaluate.py",
     "seetal_llm/hybrid_attention.py",
     "seetal_llm/moe.py",
+    "seetal_llm/multimodal/audio_features.py",
+    "seetal_llm/multimodal/encoders.py",
+    "seetal_llm/multimodal/media_io.py",
+    "seetal_llm/serving/paged_kv.py",
     "seetal_llm/torch_model.py"
    ],
    "ast": [
@@ -512,6 +590,7 @@
     "scripts/truth_check.py",
     "seetal_llm/checkpoint.py",
     "seetal_llm/cli.py",
+    "seetal_llm/distributed/factory.py",
     "seetal_llm/evaluate.py",
     "seetal_llm/generate.py",
     "seetal_llm/kvcache.py",
@@ -528,22 +607,29 @@
    "tokenizers": [
     "scripts/export_web.py",
     "seetal_llm/tokenizer.py"
+   ],
+   "torchcodec": [
+    "seetal_llm/multimodal/media_io.py"
    ]
   },
   "prohibited": {},
   "optional_framework": {
    "torch": [
+    "seetal_llm/distributed/factory.py",
+    "seetal_llm/distributed/train.py",
     "seetal_llm/hybrid_attention.py",
     "seetal_llm/moe.py",
+    "seetal_llm/multimodal/audio_features.py",
+    "seetal_llm/multimodal/encoders.py",
     "seetal_llm/torch_model.py",
     "tests/test_scale_stack.py"
    ]
   }
  },
  "symbols": {
-  "functions": 80,
-  "classes": 38,
-  "functions_without_doc": 43,
+  "functions": 86,
+  "classes": 47,
+  "functions_without_doc": 46,
   "longest": [
    {
     "file": "scripts/export_web.py",
