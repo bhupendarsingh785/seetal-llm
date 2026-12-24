@@ -1,9 +1,9 @@
 {
- "root": "/tmp/sllm",
+ "root": "/home/runner/work/seetal-llm/seetal-llm",
  "inventory": {
-  "files": 61,
-  "total_bytes": 1989168,
-  "total_lines": 27893,
+  "files": 57,
+  "total_bytes": 264513,
+  "total_lines": 7304,
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -52,18 +52,6 @@
     "bytes": 886,
     "lines": 33,
     "sha256": "b426b05e0c2456ea"
-   },
-   {
-    "file": "data/corpus-big.txt",
-    "bytes": 701487,
-    "lines": 20393,
-    "sha256": "afb06ae9497b57ca"
-   },
-   {
-    "file": "data/corpus.txt",
-    "bytes": 3366,
-    "lines": 26,
-    "sha256": "86451136f60fb9cf"
    },
    {
     "file": "docs/ARCHITECTURE_2026.md",
@@ -175,21 +163,15 @@
    },
    {
     "file": "reports/repo_audit.json",
-    "bytes": 12892,
-    "lines": 652,
-    "sha256": "93c3c3e7047cfa91"
-   },
-   {
-    "file": "reports/self_upgrade.json",
-    "bytes": 2497,
-    "lines": 117,
-    "sha256": "6247006bbfb29a4a"
+    "bytes": 12455,
+    "lines": 628,
+    "sha256": "42fbdb63e277cf6d"
    },
    {
     "file": "reports/truth_check.json",
-    "bytes": 1532,
-    "lines": 86,
-    "sha256": "9f396c2047e8ed7b"
+    "bytes": 1059,
+    "lines": 58,
+    "sha256": "f398814195de22d1"
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -364,12 +346,6 @@
     "bytes": 3008,
     "lines": 109,
     "sha256": "dddfc4dcb49ac014"
-   },
-   {
-    "file": "web/model.json",
-    "bytes": 1016395,
-    "lines": 1,
-    "sha256": "d0c3c382bb817b95"
    }
   ]
  },
