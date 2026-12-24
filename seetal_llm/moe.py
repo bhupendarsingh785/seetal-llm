@@ -52,3 +52,5 @@ class TopKMoE(nn.Module):
         aux = self.num_experts * (frac * probs.mean(dim=0)).sum()
 
         return out.reshape(B, T, D), aux
+
+__all__ = ["TopKMoE"]

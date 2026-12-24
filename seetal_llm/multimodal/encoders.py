@@ -111,3 +111,5 @@ class MultimodalInputAdapter(nn.Module):
         if not parts:
             raise ValueError("kuch bhi nahi diya (text/image/audio/video)")
         return torch.cat(parts, dim=1)
+
+__all__ = ["ImagePatchEncoder", "AudioTokenEncoder", "VideoFrameEncoder", "MultimodalProjector", "MultimodalInputAdapter"]

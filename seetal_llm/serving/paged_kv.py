@@ -101,3 +101,5 @@ class PagedKVBlockManager:
                 continue
             if b not in self._free:
                 self._free.append(b)
+
+__all__ = ["BlockHandle", "PagedKVBlockManager"]

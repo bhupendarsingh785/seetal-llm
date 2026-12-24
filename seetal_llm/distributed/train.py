@@ -62,3 +62,5 @@ def train_loop(model, loader, steps=1, parallelism="none", precision="fp32",
                         "optimizer": opt.state_dict(),
                         "step": step}, path)
     return {"steps": steps, "loss": float(loss.detach())}
+
+__all__ = ["train_loop"]

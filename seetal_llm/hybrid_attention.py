@@ -72,3 +72,5 @@ class HybridAttention(nn.Module):
         if isinstance(out, tuple):
             out = out[0]
         return out
+
+__all__ = ["CausalLinearAttention", "HybridAttention"]

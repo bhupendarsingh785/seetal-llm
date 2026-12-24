@@ -54,3 +54,5 @@ class LogMelFeatureExtractor(nn.Module):
         mel = power @ self.fb.T                                   # (B,T,n_mels)
         mel = mel.transpose(1, 2)
         return torch.log(mel + 1e-8)
+
+__all__ = ["LogMelFeatureExtractor"]

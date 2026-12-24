@@ -156,15 +156,19 @@ def find_weaknesses():
                           'age_days': int(age / 86400),
                           'fixable': True, 'why': 'regenerate karo'})
 
-    # f) missing __all__
-    for f in os.listdir(os.path.join(ROOT, 'seetal_llm')):
-        if not f.endswith('.py'):
-            continue
-        p = os.path.join(ROOT, 'seetal_llm', f)
-        src = open(p, encoding='utf-8', errors='ignore').read()
-        if '__all__' not in src and len(src.split('\n')) > 40:
-            w.append({'kind': 'NO_ALL', 'file': f'seetal_llm/{f}',
-                      'fixable': False, 'why': 'public API clear karo — manual'})
+    # f) missing __all__ — SUBPACKAGES tak bhi (24 Dec 2026)
+    # pehle sirf seetal_llm/*.py dekhta tha; serving/multimodal/distributed
+    # ke andar wali files chhoot jaati thin.
+    for dirpath, _dirs, files in os.walk(os.path.join(ROOT, 'seetal_llm')):
+        for f in files:
+            if not f.endswith('.py') or f == '__init__.py':
+                continue
+            p = os.path.join(dirpath, f)
+            rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+            src = open(p, encoding='utf-8', errors='ignore').read()
+            if '__all__' not in src and len(src.split('\n')) > 40:
+                w.append({'kind': 'NO_ALL', 'file': rel,
+                          'fixable': False, 'why': 'public API clear karo — manual'})
 
     return w
 

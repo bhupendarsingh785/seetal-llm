@@ -68,3 +68,5 @@ def build_from_env():
     loader = DataLoader(ds, batch_size=tc.get("batch_size", 2),
                         num_workers=tc.get("num_workers", 0), shuffle=False)
     return model, loader
+
+__all__ = ["CausalTokenDataset", "build_from_env"]

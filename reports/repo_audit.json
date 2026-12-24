@@ -1,9 +1,15 @@
 {
- "root": "/home/runner/work/seetal-llm/seetal-llm",
+ "root": "/tmp/sllm",
  "inventory": {
+<<<<<<< HEAD
   "files": 71,
   "total_bytes": 306790,
   "total_lines": 8495,
+=======
+  "files": 75,
+  "total_bytes": 2030668,
+  "total_lines": 29017,
+>>>>>>> 4526c67 (test sweep fixes — __all__ 9 module, duplicates body-hash, NO_ALL subpackages)
   "list": [
    {
     "file": ".github/workflows/self-upgrade.yml",
@@ -52,6 +58,18 @@
     "bytes": 886,
     "lines": 33,
     "sha256": "b426b05e0c2456ea"
+   },
+   {
+    "file": "data/corpus-big.txt",
+    "bytes": 701487,
+    "lines": 20393,
+    "sha256": "afb06ae9497b57ca"
+   },
+   {
+    "file": "data/corpus.txt",
+    "bytes": 3366,
+    "lines": 26,
+    "sha256": "86451136f60fb9cf"
    },
    {
     "file": "docs/ARCHITECTURE_2026.md",
@@ -175,6 +193,7 @@
    },
    {
     "file": "reports/repo_audit.json",
+<<<<<<< HEAD
     "bytes": 15499,
     "lines": 750,
     "sha256": "28acd9484ab46cb3"
@@ -184,6 +203,23 @@
     "bytes": 1060,
     "lines": 58,
     "sha256": "51b27bdc5dcbf86f"
+=======
+    "bytes": 15537,
+    "lines": 748,
+    "sha256": "1b07e89d8f1ce55d"
+   },
+   {
+    "file": "reports/self_upgrade.json",
+    "bytes": 876,
+    "lines": 45,
+    "sha256": "35f966ec910c87b0"
+   },
+   {
+    "file": "reports/truth_check.json",
+    "bytes": 1532,
+    "lines": 86,
+    "sha256": "76b9645784e353ab"
+>>>>>>> 4526c67 (test sweep fixes — __all__ 9 module, duplicates body-hash, NO_ALL subpackages)
    },
    {
     "file": "reports/v0.4.0_validation.json",
@@ -211,9 +247,9 @@
    },
    {
     "file": "scripts/audit_repo.py",
-    "bytes": 16783,
-    "lines": 377,
-    "sha256": "eea09dd8edcc9f0e"
+    "bytes": 17240,
+    "lines": 386,
+    "sha256": "8d2dd7aaa3cd21c0"
    },
    {
     "file": "scripts/build_model.py",
@@ -241,9 +277,9 @@
    },
    {
     "file": "scripts/self_upgrade.py",
-    "bytes": 9620,
-    "lines": 277,
-    "sha256": "bd6fe8ecfcb84627"
+    "bytes": 9909,
+    "lines": 281,
+    "sha256": "e261873bf40291d8"
    },
    {
     "file": "scripts/truth_check.py",
@@ -283,15 +319,15 @@
    },
    {
     "file": "seetal_llm/distributed/factory.py",
-    "bytes": 2670,
-    "lines": 71,
-    "sha256": "6f7768a9cbb2241b"
+    "bytes": 2722,
+    "lines": 73,
+    "sha256": "7f66d2c4396794ac"
    },
    {
     "file": "seetal_llm/distributed/train.py",
-    "bytes": 2194,
-    "lines": 65,
-    "sha256": "dbfbfde5ef960805"
+    "bytes": 2220,
+    "lines": 67,
+    "sha256": "fae849f673fdf151"
    },
    {
     "file": "seetal_llm/evaluate.py",
@@ -307,9 +343,9 @@
    },
    {
     "file": "seetal_llm/hybrid_attention.py",
-    "bytes": 2780,
-    "lines": 75,
-    "sha256": "6978e84c935c968c"
+    "bytes": 2836,
+    "lines": 77,
+    "sha256": "a608fc4c8d566c60"
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -331,9 +367,9 @@
    },
    {
     "file": "seetal_llm/moe.py",
-    "bytes": 2141,
-    "lines": 55,
-    "sha256": "3afa27686d51a274"
+    "bytes": 2164,
+    "lines": 57,
+    "sha256": "1c38ad0d210bf813"
    },
    {
     "file": "seetal_llm/multimodal/__init__.py",
@@ -343,21 +379,21 @@
    },
    {
     "file": "seetal_llm/multimodal/audio_features.py",
-    "bytes": 2035,
-    "lines": 57,
-    "sha256": "6f6385f680a83ae7"
+    "bytes": 2073,
+    "lines": 59,
+    "sha256": "8687fcca27d5d5ea"
    },
    {
     "file": "seetal_llm/multimodal/encoders.py",
-    "bytes": 4169,
-    "lines": 114,
-    "sha256": "e816d7a67aec2335"
+    "bytes": 4293,
+    "lines": 116,
+    "sha256": "743566ca8c4225ec"
    },
    {
     "file": "seetal_llm/multimodal/media_io.py",
-    "bytes": 436,
-    "lines": 13,
-    "sha256": "2bbc6c5f4f60ed86"
+    "bytes": 464,
+    "lines": 15,
+    "sha256": "bf1ff1e28c8efae5"
    },
    {
     "file": "seetal_llm/nn.py",
@@ -379,9 +415,9 @@
    },
    {
     "file": "seetal_llm/serving/paged_kv.py",
-    "bytes": 3999,
-    "lines": 104,
-    "sha256": "8866b1e399538689"
+    "bytes": 4049,
+    "lines": 106,
+    "sha256": "fe5865011d81efed"
    },
    {
     "file": "seetal_llm/tokenizer.py",
@@ -391,9 +427,15 @@
    },
    {
     "file": "seetal_llm/torch_model.py",
+<<<<<<< HEAD
     "bytes": 8505,
     "lines": 220,
     "sha256": "1ad44744fdd8b790"
+=======
+    "bytes": 8606,
+    "lines": 222,
+    "sha256": "2c94e19076fae188"
+>>>>>>> 4526c67 (test sweep fixes — __all__ 9 module, duplicates body-hash, NO_ALL subpackages)
    },
    {
     "file": "seetal_llm/train.py",
@@ -430,6 +472,12 @@
     "bytes": 3008,
     "lines": 109,
     "sha256": "dddfc4dcb49ac014"
+   },
+   {
+    "file": "web/model.json",
+    "bytes": 1016395,
+    "lines": 1,
+    "sha256": "d0c3c382bb817b95"
    }
   ]
  },
@@ -629,7 +677,11 @@
  "symbols": {
   "functions": 86,
   "classes": 48,
+<<<<<<< HEAD
   "functions_without_doc": 46,
+=======
+  "functions_without_doc": 45,
+>>>>>>> 4526c67 (test sweep fixes — __all__ 9 module, duplicates body-hash, NO_ALL subpackages)
   "longest": [
    {
     "file": "scripts/export_web.py",
@@ -637,23 +689,26 @@
     "line": 34,
     "args": 3,
     "doc": false,
-    "lines": 88
+    "lines": 88,
+    "body": "-7386740082939429149"
    },
    {
     "file": "scripts/audit_repo.py",
     "name": "main",
-    "line": 294,
+    "line": 303,
     "args": 0,
     "doc": false,
-    "lines": 79
+    "lines": 79,
+    "body": "428630823959003367"
    },
    {
     "file": "scripts/self_upgrade.py",
     "name": "main",
-    "line": 199,
+    "line": 203,
     "args": 0,
     "doc": false,
-    "lines": 71
+    "lines": 71,
+    "body": "6318143911186395155"
    },
    {
     "file": "seetal_llm/kvcache.py",
@@ -661,7 +716,8 @@
     "line": 76,
     "args": 3,
     "doc": true,
-    "lines": 67
+    "lines": 67,
+    "body": "-1398528542808761662"
    },
    {
     "file": "seetal_llm/optim.py",
@@ -669,43 +725,13 @@
     "line": 83,
     "args": 12,
     "doc": true,
-    "lines": 67
+    "lines": 67,
+    "body": "-3919928234157989822"
    }
   ]
  },
  "incomplete": [],
- "duplicates": [
-  {
-   "name": "main",
-   "count": 8,
-   "places": [
-    "scripts/audit_corpus.py:12",
-    "scripts/audit_repo.py:294",
-    "scripts/build_model.py:13",
-    "scripts/export_web.py:124",
-    "scripts/history_scan.py:99",
-    "scripts/leak_check.py:144",
-    "scripts/self_upgrade.py:199",
-    "seetal_llm/cli.py:127"
-   ]
-  },
-  {
-   "name": "sh",
-   "count": 2,
-   "places": [
-    "scripts/history_scan.py:44",
-    "scripts/self_upgrade.py:60"
-   ]
-  },
-  {
-   "name": "loss",
-   "count": 2,
-   "places": [
-    "tests/test_llm.py:86",
-    "tests/test_llm.py:306"
-   ]
-  }
- ],
+ "duplicates": [],
  "security": [],
  "test_coverage": {
   "modules": [

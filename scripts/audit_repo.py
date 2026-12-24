@@ -126,11 +126,14 @@ def symbols():
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 if id(node) in method_names:
                     continue      # class method — module function nahi
+                body = ast.dump(ast.Module(body=node.body,
+                                           type_ignores=[]))
                 funcs.append({
                     'file': rel(f), 'name': node.name, 'line': node.lineno,
                     'args': len(node.args.args),
                     'doc': bool(ast.get_docstring(node)),
                     'lines': (node.end_lineno or node.lineno) - node.lineno + 1,
+                    'body': str(hash(body)),
                 })
             elif isinstance(node, ast.ClassDef):
                 classes.append({
@@ -196,12 +199,18 @@ def incomplete():
 
 # ── 5. DUPLICATES ───────────────────────────────────────────────
 def duplicates(funcs):
-    by_name = defaultdict(list)
+    """Asli duplicate — naam SAME aur BODY bhi SAME.
+
+    24 Dec 2026: pehle sirf naam dekhta tha. `def main():` har script me
+    hota hai — wo duplicate nahi. False positive 3 the: main (8x),
+    sh (2x), loss (2x). Ab body ka hash bhi compare hota hai.
+    """
+    by_key = defaultdict(list)
     for f in funcs:
-        by_name[f['name']].append(f)
+        by_key[(f['name'], f.get('body', ''))].append(f)
     return [{'name': n, 'count': len(v),
              'places': [f"{x['file']}:{x['line']}" for x in v]}
-            for n, v in by_name.items() if len(v) > 1]
+            for (n, _b), v in by_key.items() if len(v) > 1]
 
 
 # ── 6. SECURITY ─────────────────────────────────────────────────
