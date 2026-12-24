@@ -44,6 +44,8 @@ MOE_OK = _module_available('seetal_llm.moe')
 HYBRID_OK = _module_available('seetal_llm.hybrid_attention')
 SERVING_OK = _module_available('seetal_llm.serving.paged_kv')
 MULTIMODAL_OK = _module_available('seetal_llm.multimodal')
+DISTRIBUTED_OK = _module_available('seetal_llm.distributed')
+TORCH_MODEL_OK = _module_available('seetal_llm.torch_model')
 
 @unittest.skipUnless(TORCH_AVAILABLE and MOE_OK, "torch + seetal_llm.moe chahiye (v0.4 ZIP me missing tha)")
 class TestMoE(unittest.TestCase):
@@ -104,7 +106,7 @@ class TestPagedKV(unittest.TestCase):
         with self.assertRaises(MemoryError): m.allocate('b',1)
         with self.assertRaises(ValueError): m.allocate('a',1)
 
-@unittest.skipUnless(TORCH_AVAILABLE, "optional PyTorch dependency is not installed")
+@unittest.skipUnless(TORCH_AVAILABLE and MULTIMODAL_OK, "torch + seetal_llm.multimodal chahiye")
 class TestMultimodal(unittest.TestCase):
     def test_image_audio_video_shapes(self):
         import torch
@@ -124,7 +126,7 @@ class TestMultimodal(unittest.TestCase):
         from seetal_llm.multimodal.encoders import VideoFrameEncoder
         with self.assertRaises(ValueError): VideoFrameEncoder(32,8,1,4)(torch.randn(1,3,32,32))
 
-@unittest.skipUnless(TORCH_AVAILABLE, "optional PyTorch dependency is not installed")
+@unittest.skipUnless(TORCH_AVAILABLE and DISTRIBUTED_OK, "torch + seetal_llm.distributed chahiye")
 class TestDistributedTrainer(unittest.TestCase):
     def test_cpu_single_process_training_smoke(self):
         import torch, tempfile
@@ -178,6 +180,7 @@ class TestTorchModel(unittest.TestCase):
         model=SEETALForCausalLM(32,dim=32,layers=1,heads=4,kv_heads=2,max_seq_len=4)
         with self.assertRaises(ValueError): model(torch.ones(1,5,dtype=torch.long))
         with self.assertRaises(ValueError): SEETALForCausalLM(32,dim=30,heads=4,kv_heads=2)
+    @unittest.skipUnless(MULTIMODAL_OK, "seetal_llm.multimodal chahiye")
     def test_multimodal_embeddings_enter_decoder(self):
         import torch
         from seetal_llm.torch_model import SEETALForCausalLM
@@ -214,7 +217,7 @@ class TestOptionalMediaIO(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Install TorchCodec"):
                 decode_audio("missing.wav")
 
-@unittest.skipUnless(TORCH_AVAILABLE, "optional PyTorch dependency is not installed")
+@unittest.skipUnless(TORCH_AVAILABLE and DISTRIBUTED_OK, "torch + seetal_llm.distributed chahiye")
 class TestCausalTokenDataset(unittest.TestCase):
     def test_next_token_pairs_and_length(self):
         import numpy as np
