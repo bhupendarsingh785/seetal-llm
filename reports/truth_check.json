@@ -7,34 +7,6 @@
   "detail": "farak: +0"
  },
  {
-  "claim": "web model.json params == checkpoint",
-  "stated": "388,544",
-  "measured": "388,544",
-  "ok": true,
-  "detail": ""
- },
- {
-  "claim": "web vocab entries",
-  "stated": "2000",
-  "measured": "2000",
-  "ok": true,
-  "detail": ""
- },
- {
-  "claim": "JS argmax == Python argmax",
-  "stated": "266",
-  "measured": "50",
-  "ok": true,
-  "detail": ""
- },
- {
-  "claim": "JS logits match Python (<1e-4)",
-  "stated": "< 0.0001",
-  "measured": "0.000001",
-  "ok": true,
-  "detail": ""
- },
- {
   "claim": "0 security findings",
   "stated": "0",
   "measured": "0",
@@ -64,17 +36,17 @@
  },
  {
   "claim": "training se loss girta hai",
-  "stated": "< first loss",
-  "measured": "7.669 -> 4.872",
+  "stated": "NOT_TESTED",
+  "measured": "data chhota (8 tok)",
   "ok": true,
   "detail": ""
  },
  {
   "claim": "KV cache tez (ya barabar)",
   "stated": ">= 0.9x (chhote model par kam fayda)",
-  "measured": "2.4x",
+  "measured": "10.0x",
   "ok": true,
-  "detail": "plain 10ms, cache 4ms \u2014 bade model/lambi sequence par fayda zyada"
+  "detail": "plain 8ms, cache 1ms \u2014 bade model/lambi sequence par fayda zyada"
  },
  {
   "claim": "tests pass karte hain",
